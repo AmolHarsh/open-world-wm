@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Open-World Video World Models</title>
+<meta name="description" content="A benchmark that pairs familiar objects, drawn from the training data of every model we test, with unfamiliar objects, and a training-free 3D guidance method that narrows the familiarity gap in video world models.">
+<meta property="og:title" content="Towards Open-World Video World Models: A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231E9C9C' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E3A21A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections" data-topnav>
+  <div class="topnav-in">
+    <a class="topnav-title" href="#top">Open-World Video World Models</a>
+    <div class="topnav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#gap">Familiarity gap</a>
+      <a href="#guidance">3D guidance</a>
+      <a href="#citation">Citation</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wide hero-head">
+    <h1>Towards Open-World Video World Models<span class="sub">A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance</span></h1>
+    <p class="authors">
+      <span>Amol Harsh<sup>1</sup></span>
+      <span>Jean Lahoud<sup>1</sup></span>
+      <span>Rao Muhammad Anwer<sup>1,2</sup></span>
+      <span>Hisham Cholakkal<sup>1</sup></span>
+      <span>Vineeth N Balasubramanian<sup>3</sup></span>
+      <span>Salman Khan<sup>1,4</sup></span>
+      <span>Fahad Shahbaz Khan<sup>1,5</sup></span>
+    </p>
+    <p class="affils">
+      <span><sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence</span>
+      <span><sup>2</sup>Aalto University</span>
+      <span><sup>3</sup>Microsoft Research India</span>
+      <span><sup>4</sup>Australian National University</span>
+      <span><sup>5</sup>Linköping University</span>
+    </p>
+    <nav class="links" aria-label="Paper, code and data">
+      <a class="btn pending" aria-disabled="true" title="Link to be added">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper</a>
+      <a class="btn pending" aria-disabled="true" title="Link to be added">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>arXiv</a>
+      <a class="btn" href="https://github.com/AmolHarsh/open-world-wm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/datasets/amolharsh/OpenWorldWM_Dataset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>Dataset</a>
+      <a class="btn solid" href="#video">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Video</a>
+    </nav>
+  </div>
+
+  <div class="wall-wrap">
+    <div class="wall" data-wall>
+      <div class="wall-col">
+        <div class="wall-model">GEN3C</div>
+        <figure class="tile fam"><video muted playsinline preload="auto" poster="static/videos/teaser/gen3c_fam.jpg" src="static/videos/teaser/gen3c_fam.mp4"></video><figcaption><i></i>Familiar<span>Letter sculpture</span></figcaption></figure>
+        <figure class="tile unf"><video muted playsinline preload="auto" poster="static/videos/teaser/gen3c_unf.jpg" src="static/videos/teaser/gen3c_unf.mp4"></video><figcaption><i></i>Unfamiliar<span>Armstrong suit</span></figcaption></figure>
+      </div>
+      <div class="wall-col">
+        <div class="wall-model">Uni3C</div>
+        <figure class="tile fam"><video muted playsinline preload="auto" poster="static/videos/teaser/uni3c_fam.jpg" src="static/videos/teaser/uni3c_fam.mp4"></video><figcaption><i></i>Familiar<span>Figure in stone</span></figcaption></figure>
+        <figure class="tile unf"><video muted playsinline preload="auto" poster="static/videos/teaser/uni3c_unf.jpg" src="static/videos/teaser/uni3c_unf.mp4"></video><figcaption><i></i>Unfamiliar<span>Space Shuttle</span></figcaption></figure>
+      </div>
+      <div class="wall-col">
+        <div class="wall-model">SANA-WM</div>
+        <figure class="tile fam"><video muted playsinline preload="auto" poster="static/videos/teaser/sana_wm_fam.jpg" src="static/videos/teaser/sana_wm_fam.mp4"></video><figcaption><i></i>Familiar<span>Brick head</span></figcaption></figure>
+        <figure class="tile unf"><video muted playsinline preload="auto" poster="static/videos/teaser/sana_wm_unf.jpg" src="static/videos/teaser/sana_wm_unf.mp4"></video><figcaption><i></i>Unfamiliar<span>Zeppelin</span></figcaption></figure>
+      </div>
+      <div class="wall-col">
+        <div class="wall-model">SolarWM</div>
+        <figure class="tile fam"><video muted playsinline preload="auto" poster="static/videos/teaser/solarwm_fam.jpg" src="static/videos/teaser/solarwm_fam.mp4"></video><figcaption><i></i>Familiar<span>Red car</span></figcaption></figure>
+        <figure class="tile unf"><video muted playsinline preload="auto" poster="static/videos/teaser/solarwm_unf.jpg" src="static/videos/teaser/solarwm_unf.mp4"></video><figcaption><i></i>Unfamiliar<span>F1 car</span></figcaption></figure>
+      </div>
+      <div class="wall-col">
+        <div class="wall-model">RealCam-I2V</div>
+        <figure class="tile fam"><video muted playsinline preload="auto" poster="static/videos/teaser/realcam_i2v_fam.jpg" src="static/videos/teaser/realcam_i2v_fam.mp4"></video><figcaption><i></i>Familiar<span>Share bike</span></figcaption></figure>
+        <figure class="tile unf"><video muted playsinline preload="auto" poster="static/videos/teaser/realcam_i2v_unf.jpg" src="static/videos/teaser/realcam_i2v_unf.mp4"></video><figcaption><i></i>Unfamiliar<span>Auto rickshaw</span></figcaption></figure>
+        <p class="wall-note">The camera stops before 135° (share bike) and before 180° (auto rickshaw).</p>
+      </div>
+    </div>
+    <div class="wall-caption">
+      <p><strong>Video world models preserve familiar objects more often than unfamiliar ones.</strong> Each column shows one model on a familiar object from the model's training data (top), and on an unfamiliar object (bottom). Clips play from the input view to 180° and are retimed to the same length.</p>
+      <button type="button" class="figlink" data-lightbox="static/images/teaser.jpg" data-alt="Figure 1 of the paper">Paper figure</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="numbers" aria-label="Main results">
+  <div class="wide stats four">
+    <div class="stat" data-reveal><div class="num"><span data-count="90" data-suffix="%">90%</span></div><div class="lab">of reached views preserve the background</div></div>
+    <div class="stat" data-reveal><div class="num"><span data-count="38" data-suffix="%">38%</span></div><div class="lab">of reached views preserve the object</div></div>
+    <div class="stat" data-reveal><div class="num"><span data-count="13.9" data-decimals="1" data-prefix="+">+13.9</span> <small>/</small> <span data-count="16.8" data-decimals="1" data-prefix="+">+16.8</span></div><div class="lab">points for <span class="fam">familiar</span> over <span class="unf">unfamiliar</span> objects on RVF / EVF</div></div>
+    <div class="stat" data-reveal><div class="num">26.3 → <span data-count="59.2" data-from="26.3" data-decimals="1">59.2</span></div><div class="lab">RVF on flagged failure cases with training-free 3D guidance</div></div>
+  </div>
+</section>
+
+<section id="abstract" class="tint">
+  <div class="wide">
+    <h2 data-reveal>Abstract</h2>
+    <div class="abstract-wrap" data-reveal>
+      <div class="summary">
+        <div class="sum-card"><span class="sum-k">Benchmark</span><p>We introduce a benchmark that pairs familiar objects drawn from the training data of every model we test, with unfamiliar objects whose input images we verify to be far from the models' camera-control training data.</p></div>
+        <div class="sum-card"><span class="sum-k">Familiarity gap</span><p>Across five open-weight models, the background is preserved in 90% of reached views but the object in only 38%. Familiar objects outperform unfamiliar ones by 13.9 points and 16.8 points on RVF and EVF, respectively.</p></div>
+        <div class="sum-card"><span class="sum-k">3D guidance</span><p>We further propose a training-free 3D guidance method that synthesizes the unseen views, lifts them to a 3D asset, and uses it to condition each model.</p></div>
+      </div>
+      <details class="more">
+        <summary>Read the full abstract</summary>
+        <p>Video world models are increasingly explored as simulators for robotics, autonomous driving, and content creation. In such scenarios, they must generate plausible scene appearances from previously unseen viewpoints, while preserving the identity of objects as the camera moves. This capability is particularly challenging in open-world environments, where objects may differ substantially from those encountered during training. However, whether current world models preserve scene and object consistency equally well for familiar and unfamiliar inputs remains largely unexplored. To address this question, we introduce a benchmark that pairs familiar objects drawn from the training data of every model we test, with unfamiliar objects whose input images we verify to be far from the models' camera-control training data. Each model orbits the camera 360° around the object from a single input image and caption. We evaluate the generated views using two complementary metrics. Reference-View Fidelity (RVF) compares generated views against ground-truth images, whereas Expected-View Fidelity (EVF) assesses consistency against predefined expectations without requiring ground-truth references. Our evaluation reveals a substantial familiarity gap. Across five open-weight models, the background is preserved in 90% of reached views but the object in only 38%, thereby highlighting a fundamental discrepancy between scene and object consistency. Moreover, familiar objects outperform unfamiliar ones by 13.9 points and 16.8 points on RVF and EVF, respectively. We further propose a training-free 3D guidance method that synthesizes the unseen views, lifts them to a 3D asset, and uses it to condition each model. Across more than 100 flagged failure cases, our approach improves RVF from 26.3 to 59.2 and EVF from 29.9 to 76.4, while narrowing the familiarity gap from 13.9 to 4.8 RVF and from 16.8 to 2.6 EVF points. We hope our simple and effective training-free guidance approach will serve as a solid baseline and help ease future research in open-world video world models.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wide">
+    <h2 data-reveal>Video</h2>
+    <div class="player" data-reveal>
+      <video controls playsinline preload="metadata" width="1280" height="720" poster="static/videos/overview.jpg">
+        <source src="static/videos/overview.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="benchmark" class="tint">
+  <div class="wide">
+    <h2 data-reveal>Benchmark</h2>
+    <div class="prose" data-reveal>
+      <p class="lead">Our benchmark tests whether a video world model preserves the identity of an object when the camera reveals its unseen sides, and whether this depends on the object being part of the model's training distribution.</p>
+    </div>
+
+    <div class="orbit-card" data-reveal data-orbit>
+      <div class="orbit-diagram">
+        <svg viewBox="0 0 300 300" role="img" aria-label="The camera orbits the object from the input view at 0 degrees through 45, 90 and 135 to 180 degrees; the commanded path continues to 360 degrees.">
+          <circle class="o-track" cx="150" cy="150" r="104"/>
+          <path class="o-done" data-orbit-arc d="M150 254 A104 104 0 0 0 150 46"/>
+          <g class="o-ticks">
+            <g data-tick="45"><circle cx="223.5" cy="223.5" r="5"/><text x="236" y="243">45°</text></g>
+            <g data-tick="90"><circle cx="254" cy="150" r="5"/><text x="264" y="155">90°</text></g>
+            <g data-tick="135"><circle cx="223.5" cy="76.5" r="5"/><text x="234" y="66">135°</text></g>
+            <g data-tick="180"><circle cx="150" cy="46" r="5"/><text x="150" y="30" text-anchor="middle">180°</text></g>
+          </g>
+          <text class="o-label" x="150" y="288" text-anchor="middle">input 0°</text>
+          <text class="o-label muted" x="30" y="150" text-anchor="middle" transform="rotate(-90 30 150)">commanded 360°</text>
+          <circle class="o-object" cx="150" cy="150" r="13"/>
+          <text class="o-label muted" x="150" y="183" text-anchor="middle">object</text>
+          <g class="o-cam" data-orbit-cam transform="translate(150 254)">
+            <line x1="0" y1="0" x2="0" y2="-26"/>
+            <circle r="10"/>
+          </g>
+        </svg>
+        <div class="orbit-readout" aria-hidden="true"><span data-orbit-deg>0°</span></div>
+      </div>
+      <div class="orbit-views">
+        <div class="orbit-row">
+          <div class="orbit-tag fam">Familiar<span>drafting stool</span></div>
+          <div class="orbit-strip">
+            <figure data-at="0"><img src="static/images/orbit/fam_input.jpg" alt="Drafting stool, input view" loading="lazy"><figcaption>input · 0°</figcaption></figure>
+            <figure data-at="45"><img src="static/images/orbit/fam_045.jpg" alt="Drafting stool, reference view at 45 degrees" loading="lazy"><figcaption>45°</figcaption></figure>
+            <figure data-at="90"><img src="static/images/orbit/fam_090.jpg" alt="Drafting stool, reference view at 90 degrees" loading="lazy"><figcaption>90°</figcaption></figure>
+            <figure data-at="135"><img src="static/images/orbit/fam_135.jpg" alt="Drafting stool, reference view at 135 degrees" loading="lazy"><figcaption>135°</figcaption></figure>
+            <figure data-at="180"><img src="static/images/orbit/fam_180.jpg" alt="Drafting stool, reference view at 180 degrees" loading="lazy"><figcaption>180°</figcaption></figure>
+          </div>
+        </div>
+        <div class="orbit-row">
+          <div class="orbit-tag unf">Unfamiliar<span>robot dog</span></div>
+          <div class="orbit-strip">
+            <figure data-at="0"><img src="static/images/orbit/unf_input.jpg" alt="Robot dog, input view" loading="lazy"><figcaption>input · 0°</figcaption></figure>
+            <figure data-at="45"><img src="static/images/orbit/unf_045.jpg" alt="Robot dog, reference view at 45 degrees" loading="lazy"><figcaption>45°</figcaption></figure>
+            <figure data-at="90"><img src="static/images/orbit/unf_090.jpg" alt="Robot dog, reference view at 90 degrees" loading="lazy"><figcaption>90°</figcaption></figure>
+            <figure data-at="135"><img src="static/images/orbit/unf_135.jpg" alt="Robot dog, reference view at 135 degrees" loading="lazy"><figcaption>135°</figcaption></figure>
+            <figure data-at="180"><img src="static/images/orbit/unf_180.jpg" alt="Robot dog, reference view at 180 degrees" loading="lazy"><figcaption>180°</figcaption></figure>
+          </div>
+        </div>
+        <ol class="pipeline">
+          <li>Input image + caption</li>
+          <li>Orbit 360° around the object</li>
+          <li>Estimate camera poses (Pi3X)</li>
+          <li>Extract views at 45°–180°</li>
+          <li>Grade with RVF and EVF</li>
+        </ol>
+      </div>
+    </div>
+    <div class="caption-row" data-reveal>
+      <p><strong>Overview of our proposed benchmark.</strong> Given an input image and caption, each model is commanded to orbit 360° around the object. We estimate the camera poses of the generated video with Pi3X, extract the views at 45°, 90°, 135°, and 180°, and grade them with RVF and EVF. Input and ground-truth views are shown for a familiar (drafting stool) and an unfamiliar (robot dog) object.</p>
+      <button type="button" class="figlink" data-lightbox="static/images/pipeline.jpg" data-alt="Figure 2 of the paper">Paper figure</button>
+    </div>
+
+    <div class="stats four">
+      <div class="stat" data-reveal><div class="num"><span data-count="40">40</span></div><div class="lab">objects, <span class="fam">20 familiar</span> and <span class="unf">20 unfamiliar</span></div></div>
+      <div class="stat" data-reveal><div class="num"><span data-count="5">5</span></div><div class="lab">open-weight models</div></div>
+      <div class="stat" data-reveal><div class="num"><span data-count="400">400</span></div><div class="lab">videos</div></div>
+      <div class="stat" data-reveal><div class="num"><span data-count="1600" data-comma="1">1,600</span></div><div class="lab">graded views at 45°, 90°, 135° and 180°</div></div>
+    </div>
+
+    <div class="cards">
+      <div class="card fam-card" data-reveal>
+        <h3 class="fam">Familiar objects</h3>
+        <p>The familiar objects come from DL3DV, the only dataset in the training data of all five models. Each familiar object is the subject of one DL3DV video, and its input image is a frame of that video.</p>
+      </div>
+      <div class="card unf-card" data-reveal>
+        <h3 class="unf">Unfamiliar objects</h3>
+        <p>One is the Truck captured in Tanks and Temples, and the other 19 are 3D models. Snapshots of each 3D model are taken in its online viewer, from the input view and from the four reference angles. Gemini 3 Pro Image then places each input snapshot into a real background photo.</p>
+        <p class="card-note">The image counts as unfamiliar only when its distance to the training data is above the 95th percentile of the same distance for the training frames. All 20 unfamiliar images pass, with a median at the 99.5th percentile and none below the 97th.</p>
+      </div>
+    </div>
+
+    <h3 class="center" data-reveal>Two metrics</h3>
+    <div class="cards">
+      <div class="card metric" data-reveal>
+        <svg class="metric-icon" viewBox="0 0 64 40" aria-hidden="true"><rect x="2" y="4" width="26" height="32" rx="4"/><rect x="36" y="4" width="26" height="32" rx="4"/><path d="M30 20h4"/></svg>
+        <div class="scale">Score 0 to 16</div>
+        <h3>Reference-View Fidelity (RVF)</h3>
+        <p>RVF compares the object in the generated view with the object in the reference view. Every difference is listed as major or minor before the score is given. The judge ignores the ground, the background and the light, and focuses only on the main object in the center.</p>
+      </div>
+      <div class="card metric" data-reveal>
+        <svg class="metric-icon" viewBox="0 0 64 40" aria-hidden="true"><rect x="2" y="4" width="26" height="32" rx="4"/><path d="M38 11h22M38 20h22M38 29h15"/></svg>
+        <div class="scale">Object 0 to 8, background 0 to 8</div>
+        <h3>Expected-View Fidelity (EVF)</h3>
+        <p>EVF grades a view without any reference view. An expectation is written for every object from its input image and caption, and the judge checks the generated view against it point by point. A separate call scores the background against a description of the background written once from the input image.</p>
+      </div>
+    </div>
+    <div class="prose small" data-reveal>
+      <p>The main judge is Qwen3.8-27B, an open-weight model, with greedy decoding and its thinking mode off. GEN3C and Uni3C are conditioned on rendered previews, while RealCam-I2V, SANA-WM and SolarWM take per-frame camera poses as input.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="wide">
+    <h2 data-reveal>The Familiarity Gap</h2>
+    <div class="prose" data-reveal>
+      <p class="lead">Familiar objects score higher on both metrics, in each of the five models and at each of the four angles. The loss lies in the object rather than in the background around it.</p>
+    </div>
+
+    <div class="chart-card" data-reveal data-charts>
+      <div class="chart-top">
+        <div class="legend"><span class="key fam"></span>familiar <span class="key unf"></span>unfamiliar</div>
+        <div class="seg" role="radiogroup" aria-label="Metric">
+          <button type="button" role="radio" aria-checked="true" data-metric="rvf">RVF</button>
+          <button type="button" role="radio" aria-checked="false" data-metric="evf">EVF</button>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-panel span2">
+          <div class="chart-title">Per model, <span data-metric-label>RVF</span> (% of maximum)</div>
+          <div class="chart-scroll"><svg class="chart" data-chart="model" viewBox="0 0 720 250" role="img" aria-label="Familiar and unfamiliar scores per model"></svg></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-title">Per angle, <span data-metric-label>RVF</span> <span class="muted">grey: familiar − unfamiliar (points)</span></div>
+          <svg class="chart" data-chart="angle" viewBox="0 0 400 250" role="img" aria-label="Familiar and unfamiliar scores at 45, 90, 135 and 180 degrees"></svg>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-title">Object vs. background <span class="muted">EVF, reached views</span></div>
+          <svg class="chart" data-chart="objbg" viewBox="0 0 400 250" role="img" aria-label="Background scores 95.2 and 95.3; object scores 66.6 and 53.9"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="caption-row" data-reveal>
+      <p><strong>Familiar objects are preserved better in every model and at every angle, and the loss lies in the object.</strong> Both seeds are combined, and the per-angle and object-versus-background panels average over all five models.</p>
+      <button type="button" class="figlink" data-lightbox="static/images/gap.png" data-alt="Figure 3 of the paper">Paper figure</button>
+    </div>
+    <div class="prose small" data-reveal>
+      <p>These gaps of 13.9 and 16.8 points have 95% intervals of 8.3 to 19.7 and 11.0 to 22.9, with <i>d</i>&nbsp;=&nbsp;1.47 and 1.71 and <i>p</i>&nbsp;&lt;&nbsp;0.001. Tested in each model separately, all ten gaps are significant with <i>p</i>&nbsp;&lt;&nbsp;0.05. The background scores 95.2 for familiar objects and 95.3 for unfamiliar ones, so the models preserve the background equally well. The object scores 66.6 against 53.9, a gap of 12.7 points with <i>p</i>&nbsp;&lt;&nbsp;0.001.</p>
+    </div>
+  </div>
+</section>
+
+<section id="guidance" class="tint">
+  <div class="wide">
+    <h2 data-reveal>Narrowing the Gap with Training-Free 3D Guidance</h2>
+    <div class="prose" data-reveal>
+      <p class="lead">We now provide the unseen sides that a model would otherwise have to generate on its own. A 3D asset of the flagged object guides the model through its own conditioning, with no new training.</p>
+    </div>
+    <ol class="steps" data-reveal>
+      <li><b>Flag</b>A video is flagged when at least two of its four views either score 2 or less out of 8 on EVF or are never reached.</li>
+      <li><b>Synthesize</b>Gemini 3 Pro Image synthesizes views of the object from 90° and 180°, using the input image and its caption.</li>
+      <li><b>Lift</b>TRELLIS lifts the input image and the two synthesized views to a 3D asset, placed where the input image shows the object.</li>
+      <li><b>Render</b>The 3D asset is rendered along the camera trajectory into the model's own scene without the original object.</li>
+      <li><b>Guide</b>This guide video conditions the model's early denoising steps, and the model generates the remaining steps unguided.</li>
+    </ol>
+
+    <div class="compare-card" data-reveal data-compare>
+      <div class="tabs" role="tablist" aria-label="Model">
+        <button role="tab" aria-selected="true" data-key="gen3c" data-aspect="960 / 528" data-object="Armstrong suit">GEN3C</button>
+        <button role="tab" aria-selected="false" data-key="uni3c" data-aspect="752 / 480" data-object="Auto rickshaw">Uni3C</button>
+        <button role="tab" aria-selected="false" data-key="sana_wm" data-aspect="960 / 528" data-object="Truck">SANA-WM</button>
+        <button role="tab" aria-selected="false" data-key="solarwm" data-aspect="864 / 480" data-object="Jet ski">SolarWM</button>
+        <button role="tab" aria-selected="false" data-key="realcam_i2v" data-aspect="960 / 542" data-object="F1 car" data-note="Without guidance, the camera stops before 135°.">RealCam-I2V</button>
+      </div>
+      <div class="compare" data-compare-box style="--pos: 50%">
+        <video class="c-without" muted playsinline preload="auto" src="static/videos/guidance/gen3c_without.mp4" poster="static/videos/guidance/gen3c_without.jpg"></video>
+        <video class="c-with" muted playsinline preload="auto" src="static/videos/guidance/gen3c_with.mp4" poster="static/videos/guidance/gen3c_with.jpg"></video>
+        <span class="c-label left">Without guidance</span>
+        <span class="c-label right">With 3D guidance</span>
+        <div class="c-handle" aria-hidden="true"><span></span></div>
+        <input class="c-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare without and with 3D guidance">
+      </div>
+      <p class="compare-caption"><span class="unf" data-compare-object>Armstrong suit</span>, a flagged unfamiliar video, 0° to 180°. Drag to compare. <span data-compare-note></span></p>
+    </div>
+
+    <div class="stats four">
+      <div class="stat" data-reveal><div class="num">26.3 → <span data-count="59.2" data-from="26.3" data-decimals="1">59.2</span></div><div class="lab">RVF on the 137 flagged videos</div></div>
+      <div class="stat" data-reveal><div class="num">29.9 → <span data-count="76.4" data-from="29.9" data-decimals="1">76.4</span></div><div class="lab">EVF on the 137 flagged videos</div></div>
+      <div class="stat" data-reveal><div class="num">13.9 → <span data-count="4.8" data-from="13.9" data-decimals="1">4.8</span></div><div class="lab">familiarity gap on RVF, in points</div></div>
+      <div class="stat" data-reveal><div class="num">16.8 → <span data-count="2.6" data-from="16.8" data-decimals="1">2.6</span></div><div class="lab">familiarity gap on EVF, in points</div></div>
+    </div>
+
+    <div class="caption-row" data-reveal>
+      <p><strong>3D guidance raises the object score in every model.</strong> The paper's figure shows one flagged unfamiliar video from each model, at one angle, with its input image and its ground-truth view at that angle. Without guidance, EVF scores these views at most 2 of 8; with 3D guidance, at least 7 of 8.</p>
+      <button type="button" class="figlink" data-lightbox="static/images/guidance.jpg" data-alt="Figure 4 of the paper">Paper figure</button>
+    </div>
+
+    <div class="chart-card" data-reveal data-guide-chart>
+      <div class="chart-top">
+        <div class="legend"><span class="dkey before"></span>without guidance <span class="dkey after"></span>with 3D guidance</div>
+        <div class="seg" role="radiogroup" aria-label="Metric">
+          <button type="button" role="radio" aria-checked="true" data-gmetric="rvf">RVF</button>
+          <button type="button" role="radio" aria-checked="false" data-gmetric="evf">EVF</button>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-panel">
+          <div class="chart-title">Flagged videos, <span data-gmetric-label>RVF</span> <span class="muted">% of maximum</span></div>
+          <svg class="chart dumbbell" data-gchart="flagged" viewBox="0 0 520 330" role="img" aria-label="Score of the flagged videos in each model without and with 3D guidance"></svg>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-title">Familiarity gap, <span data-gmetric-label>RVF</span> <span class="muted">points, all 400 videos</span></div>
+          <svg class="chart dumbbell" data-gchart="gap" viewBox="0 0 520 330" role="img" aria-label="Familiarity gap in each model without and with 3D guidance"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="caption-row" data-reveal>
+      <p><strong>3D guidance in each model.</strong> Scores are percentages of each metric's maximum, before and after guidance. The gap compares all 40 videos of each group, with every flagged video at its new score.</p>
+    </div>
+    <details class="more" data-reveal>
+      <summary>Show the paper's table: guide input, steps and exact values</summary>
+    <div class="table-wrap">
+      <table aria-label="3D guidance in each model">
+        <thead>
+          <tr><th rowspan="2">Model</th><th rowspan="2">Guide input</th><th rowspan="2">Steps</th><th rowspan="2">Fam.&nbsp;+&nbsp;unf.</th><th colspan="2">Flagged videos</th><th colspan="2">Familiarity gap</th></tr>
+          <tr><th>RVF</th><th>EVF</th><th>RVF</th><th>EVF</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GEN3C</td><td>3D cache and latents</td><td>19 of 35</td><td>7 + 21</td><td>29.9 → <b>69.6</b></td><td>32.9 → <b>77.7</b></td><td>10.3 → <b>2.1</b></td><td>14.1 → <b>−1.6</b></td></tr>
+          <tr><td>Uni3C</td><td>point cloud and latents</td><td>30 of 40</td><td>2 + 8</td><td>40.8 → <b>68.0</b></td><td>39.7 → <b>80.6</b></td><td>21.3 → <b>15.1</b></td><td>17.6 → <b>11.4</b></td></tr>
+          <tr><td>SANA-WM</td><td>latents</td><td>52 of 60</td><td>4 + 17</td><td>21.8 → <b>53.6</b></td><td>22.5 → <b>77.7</b></td><td>7.9 → <b>−2.9</b></td><td>19.7 → <b>−1.3</b></td></tr>
+          <tr><td>SolarWM</td><td>latents</td><td>3 of 4</td><td>9 + 10</td><td>37.4 → <b>50.3</b></td><td>33.7 → <b>73.0</b></td><td>14.7 → <b>11.2</b></td><td>11.2 → <b>9.5</b></td></tr>
+          <tr><td>RealCam-I2V</td><td>scene preview</td><td>20 of 50</td><td>20 + 39</td><td>20.2 → <b>57.7</b></td><td>28.1 → <b>75.8</b></td><td>15.2 → <b>−1.3</b></td><td>21.6 → <b>−4.9</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption"><strong>3D guidance in each model.</strong> The guide enters each model through the listed input for the listed number of denoising steps. Fam.&nbsp;+&nbsp;unf. counts the flagged familiar and unfamiliar videos. Scores are percentages of each metric's maximum, before and after guidance. The gap compares all 40 videos of each group, with every flagged video at its new score.</p>
+    </details>
+  </div>
+</section>
+
+<section id="citation">
+  <div class="wide">
+    <h2 data-reveal>Citation</h2>
+    <div class="bib" data-reveal>
+      <button class="copy" type="button" data-copy>Copy</button>
+<pre id="bibtex"><code>@article{harsh2026openworld,
+  title   = {Towards Open-World Video World Models: A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance},
+  author  = {Harsh, Amol and Lahoud, Jean and Anwer, Rao Muhammad and Cholakkal, Hisham and Balasubramanian, Vineeth N and Khan, Salman and Khan, Fahad Shahbaz},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wide">
+    <p>Familiar objects come from DL3DV-10K, and the Truck from Tanks and Temples. The dataset's <code>benchmark/objects.csv</code> credits the source of every object and gives its licence. Their input images and reference views are not in the dataset; the code's <code>fetch_frames.py</code> rebuilds them from those datasets.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" data-lightbox-dialog>
+  <button type="button" class="lb-close" aria-label="Close" data-lightbox-close>×</button>
+  <img alt="">
+</dialog>
+
+<script type="application/json" id="guide-data">{"models":[{"model":"GEN3C","n":28,"rvf":[29.9,69.6],"evf":[32.9,77.7],"gap_rvf":[10.3,2.1],"gap_evf":[14.1,-1.6]},{"model":"Uni3C","n":10,"rvf":[40.8,68.0],"evf":[39.7,80.6],"gap_rvf":[21.3,15.1],"gap_evf":[17.6,11.4]},{"model":"SANA-WM","n":21,"rvf":[21.8,53.6],"evf":[22.5,77.7],"gap_rvf":[7.9,-2.9],"gap_evf":[19.7,-1.3]},{"model":"SolarWM","n":19,"rvf":[37.4,50.3],"evf":[33.7,73.0],"gap_rvf":[14.7,11.2],"gap_evf":[11.2,9.5]},{"model":"RealCam-I2V","n":59,"rvf":[20.2,57.7],"evf":[28.1,75.8],"gap_rvf":[15.2,-1.3],"gap_evf":[21.6,-4.9]}],"all":{"rvf":[26.3,59.2],"evf":[29.9,76.4],"gap_rvf":[13.9,4.8],"gap_evf":[16.8,2.6]}}</script>
+<script type="application/json" id="gap-data">{"per_model":{"rvf":[{"model":"Uni3C","fam":65.1,"unf":43.8,"fam_label":"65","unf_label":"44"},{"model":"SolarWM","fam":51.8,"unf":37.0,"fam_label":"52","unf_label":"37"},{"model":"GEN3C","fam":47.0,"unf":36.6,"fam_label":"47","unf_label":"37"},{"model":"SANA-WM","fam":35.7,"unf":27.8,"fam_label":"36","unf_label":"28"},{"model":"RealCam-I2V","fam":32.9,"unf":17.6,"fam_label":"33","unf_label":"18"},{"model":"Average","fam":46.5,"unf":32.6,"fam_label":"46","unf_label":"33"}],"evf":[{"model":"Uni3C","fam":74.5,"unf":57.0,"fam_label":"75","unf_label":"57"},{"model":"SolarWM","fam":63.2,"unf":52.0,"fam_label":"63","unf_label":"52"},{"model":"GEN3C","fam":61.4,"unf":47.3,"fam_label":"61","unf_label":"47"},{"model":"SANA-WM","fam":63.2,"unf":43.5,"fam_label":"63","unf_label":"44"},{"model":"RealCam-I2V","fam":46.5,"unf":24.8,"fam_label":"46","unf_label":"25"},{"model":"Average","fam":61.8,"unf":44.9,"fam_label":"62","unf_label":"45"}]},"per_angle":{"rvf":[{"angle":45,"fam":67.9,"unf":52.5,"gap":"+15.4"},{"angle":90,"fam":44.0,"unf":32.8,"gap":"+11.2"},{"angle":135,"fam":41.6,"unf":23.6,"gap":"+18.1"},{"angle":180,"fam":32.3,"unf":21.4,"gap":"+10.9"}],"evf":[{"angle":45,"fam":77.6,"unf":62.8,"gap":"+14.8"},{"angle":90,"fam":65.2,"unf":50.6,"gap":"+14.7"},{"angle":135,"fam":61.4,"unf":37.2,"gap":"+24.1"},{"angle":180,"fam":42.8,"unf":29.1,"gap":"+13.7"}]},"object_background":{"background":{"fam":95.2,"unf":95.3,"fam_label":"95.2","unf_label":"95.3"},"object":{"fam":66.6,"unf":53.9,"fam_label":"66.6","unf_label":"53.9"}}}</script>
+<script src="static/page.js"></script>
+</body>
+</html>

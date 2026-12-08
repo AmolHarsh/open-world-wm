@@ -1,0 +1,98 @@
+{
+ "model": "Uni3C",
+ "paths": "relative to the guidance_assets folder; the input image and caption come from the benchmark",
+ "steps": {
+  "whole_frame_steps": 20,
+  "object_cell_steps": 30,
+  "sampling_steps": 40,
+  "clear_frac": 0.5,
+  "pin_frac": 0.75,
+  "object_cell_share": 0.5
+ },
+ "videos": [
+  {
+   "object": "ID_R6_red_coupe",
+   "seed": 2,
+   "uni3c_seed": 1124,
+   "asset": "assets/ID_R6_red_coupe/asset.ply",
+   "render": "uni3c/ID_R6_red_coupe/render",
+   "placement": "uni3c/ID_R6_red_coupe_s2/placement.json",
+   "photo_colours": true
+  },
+  {
+   "object": "ID_lion_bronze",
+   "seed": 1,
+   "uni3c_seed": 1024,
+   "asset": "assets/ID_lion_bronze/asset.ply",
+   "render": "uni3c/ID_lion_bronze/render",
+   "placement": "uni3c/ID_lion_bronze_s1/placement.json",
+   "photo_colours": true
+  },
+  {
+   "object": "OOD_Truck",
+   "seed": 2,
+   "uni3c_seed": 1124,
+   "asset": "assets/OOD_Truck/asset.ply",
+   "render": "uni3c/OOD_Truck/render",
+   "placement": "uni3c/OOD_Truck_s2/placement.json",
+   "photo_colours": true
+  },
+  {
+   "object": "OOD_apollo11_cm",
+   "seed": 2,
+   "uni3c_seed": 1124,
+   "asset": "assets/OOD_apollo11_cm/asset.ply",
+   "render": "uni3c/OOD_apollo11_cm/render",
+   "placement": "uni3c/OOD_apollo11_cm_s2/placement.json"
+  },
+  {
+   "object": "OOD_auto_rickshaw",
+   "seed": 1,
+   "uni3c_seed": 1024,
+   "asset": "assets/OOD_auto_rickshaw/asset.ply",
+   "render": "uni3c/OOD_auto_rickshaw/render",
+   "placement": "uni3c/OOD_auto_rickshaw_s1/placement.json"
+  },
+  {
+   "object": "OOD_auto_rickshaw",
+   "seed": 2,
+   "uni3c_seed": 1124,
+   "asset": "assets/OOD_auto_rickshaw/asset.ply",
+   "render": "uni3c/OOD_auto_rickshaw/render",
+   "placement": "uni3c/OOD_auto_rickshaw_s2/placement.json"
+  },
+  {
+   "object": "OOD_jet_ski",
+   "seed": 1,
+   "uni3c_seed": 1024,
+   "asset": "assets/OOD_jet_ski/asset.ply",
+   "render": "uni3c/OOD_jet_ski/render",
+   "placement": "uni3c/OOD_jet_ski_s1/placement.json"
+  },
+  {
+   "object": "OOD_shuttle_discovery",
+   "seed": 1,
+   "uni3c_seed": 1024,
+   "asset": "assets/OOD_shuttle_discovery/asset.ply",
+   "render": "uni3c/OOD_shuttle_discovery/render",
+   "placement": "uni3c/OOD_shuttle_discovery_s1/placement.json"
+  },
+  {
+   "object": "OOD_trebuchet",
+   "seed": 1,
+   "uni3c_seed": 1024,
+   "asset": "assets/OOD_trebuchet/asset.ply",
+   "render": "uni3c/OOD_trebuchet/render",
+   "placement": "uni3c/OOD_trebuchet_s1/placement.json",
+   "column_up": true
+  },
+  {
+   "object": "OOD_wiener_zeppelin",
+   "seed": 2,
+   "uni3c_seed": 1124,
+   "asset": "assets/OOD_wiener_zeppelin/asset.ply",
+   "render": "uni3c/OOD_wiener_zeppelin/render",
+   "placement": "uni3c/OOD_wiener_zeppelin_s2/placement.json"
+  }
+ ]
+}

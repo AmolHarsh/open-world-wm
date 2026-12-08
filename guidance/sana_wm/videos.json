@@ -1,0 +1,265 @@
+{
+ "common": {
+  "intrinsics": "sana_wm/intrinsics.npy",
+  "benchmark_path": "sana_wm/benchmark_camera_path.npy"
+ },
+ "objects": {
+  "ID_blue_moped": {
+   "asset": "assets/ID_blue_moped/asset.ply",
+   "placement": "sana_wm/ID_blue_moped/placement.json",
+   "object_mask": "sana_wm/ID_blue_moped/object_mask.npz",
+   "depth": "sana_wm/ID_blue_moped/depth.npy",
+   "object_free_image": "sana_wm/ID_blue_moped/object_free_image.png",
+   "erase_region": "sana_wm/ID_blue_moped/erase_region.png",
+   "scene_caption": "sana_wm/ID_blue_moped/scene_caption.txt"
+  },
+  "ID_hand_white": {
+   "asset": "assets/ID_hand_white/asset.ply",
+   "placement": "sana_wm/ID_hand_white/placement.json",
+   "object_mask": "sana_wm/ID_hand_white/object_mask.npz",
+   "depth": "sana_wm/ID_hand_white/depth.npy",
+   "object_free_image": "sana_wm/ID_hand_white/object_free_image.png",
+   "erase_region": "realcam_i2v/ID_hand_white/erase_region.png",
+   "scene_caption": "sana_wm/ID_hand_white/scene_caption.txt"
+  },
+  "ID_lion_bronze": {
+   "asset": "assets/ID_lion_bronze/asset.ply",
+   "placement": "sana_wm/ID_lion_bronze/placement.json",
+   "object_mask": "sana_wm/ID_lion_bronze/object_mask.npz",
+   "depth": "sana_wm/ID_lion_bronze/depth.npy",
+   "object_free_image": "sana_wm/ID_lion_bronze/object_free_image.png",
+   "erase_region": "realcam_i2v/ID_lion_bronze/erase_region.png",
+   "scene_caption": "sana_wm/ID_lion_bronze/scene_caption.txt"
+  },
+  "ID_sharebike": {
+   "asset": "assets/ID_sharebike/asset.ply",
+   "placement": "sana_wm/ID_sharebike/placement.json",
+   "object_mask": "sana_wm/ID_sharebike/object_mask.npz",
+   "depth": "sana_wm/ID_sharebike/depth.npy",
+   "object_free_image": "sana_wm/ID_sharebike/object_free_image.png",
+   "erase_region": "realcam_i2v/ID_sharebike/erase_region.png",
+   "erase_dark_refill_top_rows": 60,
+   "scene_caption": "sana_wm/ID_sharebike/scene_caption.txt"
+  },
+  "OOD_Truck": {
+   "asset": "assets/OOD_Truck/asset.ply",
+   "placement": "sana_wm/OOD_Truck/placement.json",
+   "object_mask": "sana_wm/OOD_Truck/object_mask.npz",
+   "depth": "sana_wm/OOD_Truck/depth.npy",
+   "object_free_image": "sana_wm/OOD_Truck/object_free_image.png",
+   "erase_region": "realcam_i2v/OOD_Truck/erase_region.png",
+   "scene_caption": "sana_wm/OOD_Truck/scene_caption.txt"
+  },
+  "OOD_apollo11_cm": {
+   "asset": "assets/OOD_apollo11_cm/asset.ply",
+   "placement": "sana_wm/OOD_apollo11_cm/placement.json",
+   "object_mask": "sana_wm/OOD_apollo11_cm/object_mask.npz",
+   "depth": "sana_wm/OOD_apollo11_cm/depth.npy",
+   "object_free_image": "sana_wm/OOD_apollo11_cm/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_apollo11_cm/scene_caption.txt"
+  },
+  "OOD_auto_rickshaw": {
+   "asset": "assets/OOD_auto_rickshaw/asset_2.ply",
+   "placement": "sana_wm/OOD_auto_rickshaw/placement.json",
+   "object_mask": "sana_wm/OOD_auto_rickshaw/object_mask.npz",
+   "depth": "sana_wm/OOD_auto_rickshaw/depth.npy",
+   "object_free_image": "sana_wm/OOD_auto_rickshaw/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_auto_rickshaw/scene_caption.txt"
+  },
+  "OOD_b2_bomber": {
+   "asset": "assets/OOD_b2_bomber/asset.ply",
+   "placement": "sana_wm/OOD_b2_bomber/placement.json",
+   "object_mask": "sana_wm/OOD_b2_bomber/object_mask.npz",
+   "depth": "sana_wm/OOD_b2_bomber/depth.npy",
+   "object_free_image": "sana_wm/OOD_b2_bomber/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_b2_bomber/scene_caption.txt"
+  },
+  "OOD_boeing_747": {
+   "asset": "assets/OOD_boeing_747/asset.ply",
+   "placement": "sana_wm/OOD_boeing_747/placement.json",
+   "object_mask": "sana_wm/OOD_boeing_747/object_mask.npz",
+   "depth": "sana_wm/OOD_boeing_747/depth.npy",
+   "object_free_image": "sana_wm/OOD_boeing_747/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_boeing_747/scene_caption.txt"
+  },
+  "OOD_jet_ski": {
+   "asset": "assets/OOD_jet_ski/asset.ply",
+   "placement": "sana_wm/OOD_jet_ski/placement.json",
+   "object_mask": "sana_wm/OOD_jet_ski/object_mask.npz",
+   "depth": "sana_wm/OOD_jet_ski/depth.npy",
+   "object_free_image": "sana_wm/OOD_jet_ski/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_jet_ski/scene_caption.txt"
+  },
+  "OOD_penny_farthing": {
+   "asset": "assets/OOD_penny_farthing/asset.ply",
+   "placement": "sana_wm/OOD_penny_farthing/placement.json",
+   "object_mask": "sana_wm/OOD_penny_farthing/object_mask.npz",
+   "depth": "sana_wm/OOD_penny_farthing/depth.npy",
+   "object_free_image": "sana_wm/OOD_penny_farthing/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_penny_farthing/scene_caption.txt"
+  },
+  "OOD_shuttle_discovery": {
+   "asset": "assets/OOD_shuttle_discovery/asset.ply",
+   "placement": "sana_wm/OOD_shuttle_discovery/placement.json",
+   "object_mask": "sana_wm/OOD_shuttle_discovery/object_mask.npz",
+   "depth": "sana_wm/OOD_shuttle_discovery/depth.npy",
+   "object_free_image": "sana_wm/OOD_shuttle_discovery/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_shuttle_discovery/scene_caption.txt"
+  },
+  "OOD_sovereign_class": {
+   "asset": "assets/OOD_sovereign_class/asset.ply",
+   "placement": "sana_wm/OOD_sovereign_class/placement.json",
+   "object_mask": "sana_wm/OOD_sovereign_class/object_mask.npz",
+   "depth": "sana_wm/OOD_sovereign_class/depth.npy",
+   "object_free_image": "sana_wm/OOD_sovereign_class/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_sovereign_class/scene_caption.txt"
+  },
+  "OOD_titanic": {
+   "asset": "assets/OOD_titanic/asset.ply",
+   "placement": "sana_wm/OOD_titanic/placement.json",
+   "object_mask": "sana_wm/OOD_titanic/object_mask.npz",
+   "depth": "sana_wm/OOD_titanic/depth.npy",
+   "object_free_image": "sana_wm/OOD_titanic/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_titanic/scene_caption.txt"
+  },
+  "OOD_wiener_zeppelin": {
+   "asset": "assets/OOD_wiener_zeppelin/asset.ply",
+   "placement": "sana_wm/OOD_wiener_zeppelin/placement.json",
+   "object_mask": "sana_wm/OOD_wiener_zeppelin/object_mask.npz",
+   "depth": "sana_wm/OOD_wiener_zeppelin/depth.npy",
+   "object_free_image": "sana_wm/OOD_wiener_zeppelin/object_free_image.png",
+   "scene_caption": "sana_wm/OOD_wiener_zeppelin/scene_caption.txt"
+  }
+ },
+ "videos": [
+  {
+   "video": "ID_blue_moped_s2",
+   "object": "ID_blue_moped",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "ID_hand_white_s1",
+   "object": "ID_hand_white",
+   "seed": 1,
+   "sana_wm_seed": 42
+  },
+  {
+   "video": "ID_lion_bronze_s2",
+   "object": "ID_lion_bronze",
+   "seed": 2,
+   "sana_wm_seed": 142,
+   "scene_sana_wm_seed": 42
+  },
+  {
+   "video": "ID_sharebike_s2",
+   "object": "ID_sharebike",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_Truck_s1",
+   "object": "OOD_Truck",
+   "seed": 1,
+   "sana_wm_seed": 42
+  },
+  {
+   "video": "OOD_Truck_s2",
+   "object": "OOD_Truck",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_apollo11_cm_s1",
+   "object": "OOD_apollo11_cm",
+   "seed": 1,
+   "sana_wm_seed": 42
+  },
+  {
+   "video": "OOD_apollo11_cm_s2",
+   "object": "OOD_apollo11_cm",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_auto_rickshaw_s2",
+   "object": "OOD_auto_rickshaw",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_b2_bomber_s2",
+   "object": "OOD_b2_bomber",
+   "seed": 2,
+   "sana_wm_seed": 142,
+   "ground_contact": false
+  },
+  {
+   "video": "OOD_boeing_747_s2",
+   "object": "OOD_boeing_747",
+   "seed": 2,
+   "sana_wm_seed": 142,
+   "ground_contact": false
+  },
+  {
+   "video": "OOD_jet_ski_s2",
+   "object": "OOD_jet_ski",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_penny_farthing_s1",
+   "object": "OOD_penny_farthing",
+   "seed": 1,
+   "sana_wm_seed": 42
+  },
+  {
+   "video": "OOD_penny_farthing_s2",
+   "object": "OOD_penny_farthing",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_shuttle_discovery_s1",
+   "object": "OOD_shuttle_discovery",
+   "seed": 1,
+   "sana_wm_seed": 42
+  },
+  {
+   "video": "OOD_shuttle_discovery_s2",
+   "object": "OOD_shuttle_discovery",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_sovereign_class_s1",
+   "object": "OOD_sovereign_class",
+   "seed": 1,
+   "sana_wm_seed": 42
+  },
+  {
+   "video": "OOD_sovereign_class_s2",
+   "object": "OOD_sovereign_class",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_titanic_s2",
+   "object": "OOD_titanic",
+   "seed": 2,
+   "sana_wm_seed": 142
+  },
+  {
+   "video": "OOD_wiener_zeppelin_s1",
+   "object": "OOD_wiener_zeppelin",
+   "seed": 1,
+   "sana_wm_seed": 42
+  },
+  {
+   "video": "OOD_wiener_zeppelin_s2",
+   "object": "OOD_wiener_zeppelin",
+   "seed": 2,
+   "sana_wm_seed": 142
+  }
+ ]
+}

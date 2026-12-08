@@ -1,0 +1,719 @@
+{
+ "model": "RealCam-I2V",
+ "objects": {
+  "ID_R6_red_coupe": {
+   "asset": "assets/ID_R6_red_coupe/asset.ply",
+   "initial_pose": "realcam_i2v/ID_R6_red_coupe/initial_pose.json",
+   "footprint": "realcam_i2v/ID_R6_red_coupe/footprint.png",
+   "object_mask": "realcam_i2v/ID_R6_red_coupe/object_mask.png",
+   "erase_region": "realcam_i2v/ID_R6_red_coupe/erase_region.png",
+   "erase_dark_refill": true,
+   "scene_caption": "realcam_i2v/ID_R6_red_coupe/scene_caption.txt",
+   "scene_seed": 1334,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "ID_S12_stone_circle": {
+   "asset": "assets/ID_S12_stone_circle/asset.ply",
+   "initial_pose": "realcam_i2v/ID_S12_stone_circle/initial_pose.json",
+   "footprint": "realcam_i2v/ID_S12_stone_circle/footprint.png",
+   "object_mask": "realcam_i2v/ID_S12_stone_circle/object_mask.png",
+   "erase_region": "realcam_i2v/ID_S12_stone_circle/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_S12_stone_circle/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "ID_brick_head": {
+   "asset": "assets/ID_brick_head/asset.ply",
+   "initial_pose": "realcam_i2v/ID_brick_head/initial_pose.json",
+   "footprint": "realcam_i2v/ID_brick_head/footprint.png",
+   "object_mask": "realcam_i2v/ID_brick_head/object_mask.png",
+   "erase_region": "realcam_i2v/ID_brick_head/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_brick_head/scene_caption.txt",
+   "scene_seed": 1334,
+   "ground": {
+    "region": "lower",
+    "threshold": 0.01,
+    "pitch_only": true
+   },
+   "refit": true,
+   "shadow": "contact",
+   "heading_window_deg": 30,
+   "drop_loose_pieces": true,
+   "guide_drop_specks": true,
+   "scene_hold": {
+    "c1": "default"
+   }
+  },
+  "ID_hand_white": {
+   "asset": "assets/ID_hand_white/asset.ply",
+   "initial_pose": "realcam_i2v/ID_hand_white/initial_pose.json",
+   "footprint": "realcam_i2v/ID_hand_white/footprint.png",
+   "object_mask": "realcam_i2v/ID_hand_white/object_mask.png",
+   "erase_region": "realcam_i2v/ID_hand_white/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_hand_white/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact",
+   "feet_at_input_depth": true,
+   "camera_circle": {
+    "centre": [
+     0.1338793371119319,
+     0.13397899449590514,
+     2.2300561805929333
+    ],
+    "up": [
+     0.06902328538389417,
+     -0.9749150525133963,
+     -0.21160441029812038
+    ]
+   }
+  },
+  "ID_hare_painted": {
+   "asset": "assets/ID_hare_painted/asset.ply",
+   "initial_pose": "realcam_i2v/ID_hare_painted/initial_pose.json",
+   "footprint": "realcam_i2v/ID_hare_painted/footprint.png",
+   "object_mask": "realcam_i2v/ID_hare_painted/object_mask.png",
+   "erase_region": "realcam_i2v/ID_hare_painted/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_hare_painted/scene_caption.txt",
+   "scene_seed": 1334,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "ID_lion_bronze": {
+   "asset": "assets/ID_lion_bronze/asset.ply",
+   "initial_pose": "realcam_i2v/ID_lion_bronze/initial_pose.json",
+   "footprint": "realcam_i2v/ID_lion_bronze/footprint.png",
+   "object_mask": "realcam_i2v/ID_lion_bronze/object_mask.png",
+   "erase_region": "realcam_i2v/ID_lion_bronze/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_lion_bronze/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "ID_picnic_table": {
+   "asset": "assets/ID_picnic_table/asset.ply",
+   "initial_pose": "realcam_i2v/ID_picnic_table/initial_pose.json",
+   "footprint": "realcam_i2v/ID_picnic_table/footprint.png",
+   "object_mask": "realcam_i2v/ID_picnic_table/object_mask.png",
+   "erase_region": "realcam_i2v/ID_picnic_table/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_picnic_table/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "soft"
+  },
+  "ID_pillow_stack": {
+   "asset": "assets/ID_pillow_stack/asset.ply",
+   "initial_pose": "realcam_i2v/ID_pillow_stack/initial_pose.json",
+   "footprint": "realcam_i2v/ID_pillow_stack/footprint.png",
+   "object_mask": "realcam_i2v/ID_pillow_stack/object_mask.png",
+   "erase_region": "realcam_i2v/ID_pillow_stack/erase_region.png",
+   "erase_dark_refill": true,
+   "scene_caption": "realcam_i2v/ID_pillow_stack/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "soft"
+  },
+  "ID_red_car": {
+   "asset": "assets/ID_red_car/asset.ply",
+   "initial_pose": "realcam_i2v/ID_red_car/initial_pose.json",
+   "footprint": "realcam_i2v/ID_red_car/footprint.png",
+   "object_mask": "realcam_i2v/ID_red_car/object_mask.png",
+   "erase_region": "realcam_i2v/ID_red_car/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_red_car/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact",
+   "scene_hold": {
+    "c1": "default"
+   }
+  },
+  "ID_sharebike": {
+   "asset": "assets/ID_sharebike/asset.ply",
+   "initial_pose": "realcam_i2v/ID_sharebike/initial_pose.json",
+   "footprint": "realcam_i2v/ID_sharebike/footprint.png",
+   "object_mask": "realcam_i2v/ID_sharebike/object_mask.png",
+   "erase_region": "realcam_i2v/ID_sharebike/erase_region.png",
+   "erase_dark_refill_top_rows": 60,
+   "scene_caption": "realcam_i2v/ID_sharebike/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "ID_three_figures_rear": {
+   "asset": "assets/ID_three_figures_rear/asset.ply",
+   "initial_pose": "realcam_i2v/ID_three_figures_rear/initial_pose.json",
+   "footprint": "realcam_i2v/ID_three_figures_rear/footprint.png",
+   "object_mask": "realcam_i2v/ID_three_figures_rear/object_mask.png",
+   "erase_region": "realcam_i2v/ID_three_figures_rear/erase_region.png",
+   "erase_dark_refill": true,
+   "scene_caption": "realcam_i2v/ID_three_figures_rear/scene_caption.txt",
+   "scene_seed": 1334,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "ID_two_children": {
+   "asset": "assets/ID_two_children/asset.ply",
+   "initial_pose": "realcam_i2v/ID_two_children/initial_pose.json",
+   "footprint": "realcam_i2v/ID_two_children/footprint.png",
+   "object_mask": "realcam_i2v/ID_two_children/object_mask.png",
+   "erase_region": "realcam_i2v/ID_two_children/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_two_children/scene_caption.txt",
+   "scene_seed": 1334,
+   "ground": {},
+   "refit": true,
+   "shadow": "soft"
+  },
+  "ID_yellow_classroom_chair": {
+   "asset": "assets/ID_yellow_classroom_chair/asset.ply",
+   "initial_pose": "realcam_i2v/ID_yellow_classroom_chair/initial_pose.json",
+   "footprint": "realcam_i2v/ID_yellow_classroom_chair/footprint.png",
+   "object_mask": "realcam_i2v/ID_yellow_classroom_chair/object_mask.png",
+   "erase_region": "realcam_i2v/ID_yellow_classroom_chair/erase_region.png",
+   "scene_caption": "realcam_i2v/ID_yellow_classroom_chair/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "soft"
+  },
+  "OOD_Truck": {
+   "asset": "assets/OOD_Truck/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_Truck/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_Truck/footprint.png",
+   "object_mask": "realcam_i2v/OOD_Truck/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_Truck/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_Truck/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact",
+   "heading_window_deg": 30,
+   "heading_step_deg": 3,
+   "guide_last_scene_frame": {
+    "b2": 74
+   },
+   "scene_hold": {
+    "c1": "default"
+   }
+  },
+  "OOD_apollo11_cm": {
+   "asset": "assets/OOD_apollo11_cm/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_apollo11_cm/initial_pose.json",
+   "erase_region": "realcam_i2v/OOD_apollo11_cm/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_apollo11_cm/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "region": "none"
+   },
+   "refit": false,
+   "shadow": "none",
+   "camera_circle": {
+    "centre": [
+     0.10113245688486971,
+     -0.06713223319820827,
+     7.0
+    ],
+    "up": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "OOD_armstrong_suit": {
+   "asset": "assets/OOD_armstrong_suit/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_armstrong_suit/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_armstrong_suit/footprint.png",
+   "object_mask": "realcam_i2v/OOD_armstrong_suit/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_armstrong_suit/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_armstrong_suit/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "level_camera": true
+   },
+   "refit": true,
+   "shadow": "soft"
+  },
+  "OOD_auto_rickshaw": {
+   "asset": "assets/OOD_auto_rickshaw/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_auto_rickshaw/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_auto_rickshaw/footprint.png",
+   "object_mask": "realcam_i2v/OOD_auto_rickshaw/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_auto_rickshaw/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_auto_rickshaw/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "OOD_b2_bomber": {
+   "asset": "assets/OOD_b2_bomber/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_b2_bomber/initial_pose.json",
+   "erase_region": "realcam_i2v/OOD_b2_bomber/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_b2_bomber/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "region": "none"
+   },
+   "refit": false,
+   "shadow": "none"
+  },
+  "OOD_boeing_747": {
+   "asset": "assets/OOD_boeing_747/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_boeing_747/initial_pose.json",
+   "erase_region": "realcam_i2v/OOD_boeing_747/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_boeing_747/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "region": "none"
+   },
+   "refit": false,
+   "shadow": "none"
+  },
+  "OOD_concorde": {
+   "asset": "assets/OOD_concorde/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_concorde/initial_pose.json",
+   "erase_region": "realcam_i2v/OOD_concorde/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_concorde/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "region": "none"
+   },
+   "refit": false,
+   "shadow": "none"
+  },
+  "OOD_f1_car": {
+   "asset": "assets/OOD_f1_car/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_f1_car/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_f1_car/footprint.png",
+   "object_mask": "realcam_i2v/OOD_f1_car/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_f1_car/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_f1_car/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "OOD_hovercraft": {
+   "asset": "assets/OOD_hovercraft/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_hovercraft/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_hovercraft/footprint.png",
+   "object_mask": "realcam_i2v/OOD_hovercraft/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_hovercraft/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_hovercraft/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "OOD_jet_ski": {
+   "asset": "assets/OOD_jet_ski/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_jet_ski/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_jet_ski/footprint.png",
+   "object_mask": "realcam_i2v/OOD_jet_ski/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_jet_ski/erase_region.png",
+   "erase_dark_refill": true,
+   "scene_caption": "realcam_i2v/OOD_jet_ski/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact",
+   "camera_circle": {
+    "centre": [
+     -0.5317324327747801,
+     0.24523938177014343,
+     5.540439346145558
+    ],
+    "up": [
+     0.006523531371214655,
+     -0.9955758324950581,
+     -0.09373476030918537
+    ]
+   }
+  },
+  "OOD_jwst": {
+   "asset": "assets/OOD_jwst/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_jwst/initial_pose.json",
+   "erase_region": "realcam_i2v/OOD_jwst/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_jwst/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "region": "none"
+   },
+   "refit": false,
+   "shadow": "none"
+  },
+  "OOD_lunar_rover": {
+   "asset": "assets/OOD_lunar_rover/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_lunar_rover/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_lunar_rover/footprint.png",
+   "object_mask": "realcam_i2v/OOD_lunar_rover/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_lunar_rover/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_lunar_rover/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "OOD_penny_farthing": {
+   "asset": "assets/OOD_penny_farthing/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_penny_farthing/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_penny_farthing/footprint.png",
+   "object_mask": "realcam_i2v/OOD_penny_farthing/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_penny_farthing/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_penny_farthing/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "OOD_shuttle_discovery": {
+   "asset": "assets/OOD_shuttle_discovery/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_shuttle_discovery/initial_pose.json",
+   "object_mask": "realcam_i2v/OOD_shuttle_discovery/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_shuttle_discovery/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_shuttle_discovery/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "region": "none"
+   },
+   "refit": true,
+   "shadow": "none"
+  },
+  "OOD_sovereign_class": {
+   "asset": "assets/OOD_sovereign_class/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_sovereign_class/initial_pose.json",
+   "erase_region": "realcam_i2v/OOD_sovereign_class/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_sovereign_class/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "region": "none"
+   },
+   "refit": false,
+   "shadow": "none",
+   "camera_circle": {
+    "centre": [
+     0.6808128873143967,
+     -0.6927198303890043,
+     7.0
+    ],
+    "up": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "OOD_titanic": {
+   "asset": "assets/OOD_titanic/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_titanic/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_titanic/footprint.png",
+   "object_mask": "realcam_i2v/OOD_titanic/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_titanic/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_titanic/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "pitch_only": true
+   },
+   "refit": true,
+   "shadow": "contact"
+  },
+  "OOD_trebuchet": {
+   "asset": "assets/OOD_trebuchet/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_trebuchet/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_trebuchet/footprint.png",
+   "object_mask": "realcam_i2v/OOD_trebuchet/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_trebuchet/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_trebuchet/scene_caption.txt",
+   "scene_seed": 1334,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  },
+  "OOD_unitree_go1": {
+   "asset": "assets/OOD_unitree_go1/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_unitree_go1/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_unitree_go1/footprint.png",
+   "object_mask": "realcam_i2v/OOD_unitree_go1/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_unitree_go1/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_unitree_go1/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "soft"
+  },
+  "OOD_wiener_zeppelin": {
+   "asset": "assets/OOD_wiener_zeppelin/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_wiener_zeppelin/initial_pose.json",
+   "erase_region": "realcam_i2v/OOD_wiener_zeppelin/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_wiener_zeppelin/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {
+    "region": "none"
+   },
+   "refit": false,
+   "shadow": "none"
+  },
+  "OOD_wright_flyer": {
+   "asset": "assets/OOD_wright_flyer/asset.ply",
+   "initial_pose": "realcam_i2v/OOD_wright_flyer/initial_pose.json",
+   "footprint": "realcam_i2v/OOD_wright_flyer/footprint.png",
+   "object_mask": "realcam_i2v/OOD_wright_flyer/object_mask.png",
+   "erase_region": "realcam_i2v/OOD_wright_flyer/erase_region.png",
+   "scene_caption": "realcam_i2v/OOD_wright_flyer/scene_caption.txt",
+   "scene_seed": 1234,
+   "ground": {},
+   "refit": true,
+   "shadow": "contact"
+  }
+ },
+ "videos": [
+  {
+   "object": "ID_R6_red_coupe",
+   "seed": 2
+  },
+  {
+   "object": "ID_S12_stone_circle",
+   "seed": 1
+  },
+  {
+   "object": "ID_brick_head",
+   "seed": 2
+  },
+  {
+   "object": "ID_hand_white",
+   "seed": 1
+  },
+  {
+   "object": "ID_hand_white",
+   "seed": 2
+  },
+  {
+   "object": "ID_hare_painted",
+   "seed": 2
+  },
+  {
+   "object": "ID_lion_bronze",
+   "seed": 1
+  },
+  {
+   "object": "ID_lion_bronze",
+   "seed": 2
+  },
+  {
+   "object": "ID_picnic_table",
+   "seed": 1
+  },
+  {
+   "object": "ID_picnic_table",
+   "seed": 2
+  },
+  {
+   "object": "ID_pillow_stack",
+   "seed": 1
+  },
+  {
+   "object": "ID_pillow_stack",
+   "seed": 2
+  },
+  {
+   "object": "ID_red_car",
+   "seed": 1
+  },
+  {
+   "object": "ID_red_car",
+   "seed": 2
+  },
+  {
+   "object": "ID_sharebike",
+   "seed": 1
+  },
+  {
+   "object": "ID_sharebike",
+   "seed": 2
+  },
+  {
+   "object": "ID_three_figures_rear",
+   "seed": 2
+  },
+  {
+   "object": "ID_two_children",
+   "seed": 2
+  },
+  {
+   "object": "ID_yellow_classroom_chair",
+   "seed": 1
+  },
+  {
+   "object": "ID_yellow_classroom_chair",
+   "seed": 2
+  },
+  {
+   "object": "OOD_Truck",
+   "seed": 1
+  },
+  {
+   "object": "OOD_Truck",
+   "seed": 2
+  },
+  {
+   "object": "OOD_apollo11_cm",
+   "seed": 1
+  },
+  {
+   "object": "OOD_apollo11_cm",
+   "seed": 2
+  },
+  {
+   "object": "OOD_armstrong_suit",
+   "seed": 1
+  },
+  {
+   "object": "OOD_armstrong_suit",
+   "seed": 2
+  },
+  {
+   "object": "OOD_auto_rickshaw",
+   "seed": 1
+  },
+  {
+   "object": "OOD_auto_rickshaw",
+   "seed": 2
+  },
+  {
+   "object": "OOD_b2_bomber",
+   "seed": 1
+  },
+  {
+   "object": "OOD_b2_bomber",
+   "seed": 2
+  },
+  {
+   "object": "OOD_boeing_747",
+   "seed": 1
+  },
+  {
+   "object": "OOD_boeing_747",
+   "seed": 2
+  },
+  {
+   "object": "OOD_concorde",
+   "seed": 1
+  },
+  {
+   "object": "OOD_concorde",
+   "seed": 2
+  },
+  {
+   "object": "OOD_f1_car",
+   "seed": 1
+  },
+  {
+   "object": "OOD_f1_car",
+   "seed": 2
+  },
+  {
+   "object": "OOD_hovercraft",
+   "seed": 1
+  },
+  {
+   "object": "OOD_hovercraft",
+   "seed": 2
+  },
+  {
+   "object": "OOD_jet_ski",
+   "seed": 1
+  },
+  {
+   "object": "OOD_jet_ski",
+   "seed": 2
+  },
+  {
+   "object": "OOD_jwst",
+   "seed": 1
+  },
+  {
+   "object": "OOD_jwst",
+   "seed": 2
+  },
+  {
+   "object": "OOD_lunar_rover",
+   "seed": 1
+  },
+  {
+   "object": "OOD_lunar_rover",
+   "seed": 2
+  },
+  {
+   "object": "OOD_penny_farthing",
+   "seed": 1
+  },
+  {
+   "object": "OOD_penny_farthing",
+   "seed": 2
+  },
+  {
+   "object": "OOD_shuttle_discovery",
+   "seed": 1
+  },
+  {
+   "object": "OOD_shuttle_discovery",
+   "seed": 2
+  },
+  {
+   "object": "OOD_sovereign_class",
+   "seed": 1
+  },
+  {
+   "object": "OOD_sovereign_class",
+   "seed": 2
+  },
+  {
+   "object": "OOD_titanic",
+   "seed": 1
+  },
+  {
+   "object": "OOD_titanic",
+   "seed": 2
+  },
+  {
+   "object": "OOD_trebuchet",
+   "seed": 2
+  },
+  {
+   "object": "OOD_unitree_go1",
+   "seed": 1
+  },
+  {
+   "object": "OOD_unitree_go1",
+   "seed": 2
+  },
+  {
+   "object": "OOD_wiener_zeppelin",
+   "seed": 1
+  },
+  {
+   "object": "OOD_wiener_zeppelin",
+   "seed": 2
+  },
+  {
+   "object": "OOD_wright_flyer",
+   "seed": 1
+  },
+  {
+   "object": "OOD_wright_flyer",
+   "seed": 2
+  }
+ ]
+}

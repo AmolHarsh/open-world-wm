@@ -1,0 +1,276 @@
+{
+ "model": "SolarWM",
+ "paths": "relative to the guidance_assets folder; the input image and caption come from the benchmark",
+ "solarwm": {
+  "config": "configs/examples/wan22_ti2v_5b/infer_stage2_sgf_camera_length.yaml",
+  "base_model": "SolarWM-5B-base",
+  "checkpoint": "SolarWM-5B-sgf-stage2-81f",
+  "sampling_steps": 4
+ },
+ "steps": {
+  "object_steps": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "scene_steps": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "object_cell_share": 0.5
+ },
+ "videos": [
+  {
+   "object": "ID_hand_white",
+   "seed": 2,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_ID_hand_white",
+   "noise_seed": 988930691,
+   "asset": "assets/ID_hand_white/asset.ply",
+   "placement": "solarwm/ID_hand_white/placement.json"
+  },
+  {
+   "object": "ID_lion_bronze",
+   "seed": 2,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_ID_lion_bronze",
+   "noise_seed": 1611027685,
+   "asset": "assets/ID_lion_bronze/asset.ply",
+   "placement": "solarwm/ID_lion_bronze/placement.json"
+  },
+  {
+   "object": "ID_miner_bronze",
+   "seed": 1,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_ID_miner_bronze",
+   "noise_seed": 2084449762,
+   "asset": "assets/ID_miner_bronze/asset.ply",
+   "placement": "solarwm/ID_miner_bronze/placement.json"
+  },
+  {
+   "object": "ID_miner_bronze",
+   "seed": 2,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_ID_miner_bronze",
+   "noise_seed": 2084449862,
+   "asset": "assets/ID_miner_bronze/asset.ply",
+   "placement": "solarwm/ID_miner_bronze/placement.json"
+  },
+  {
+   "object": "ID_red_car",
+   "seed": 2,
+   "recipe": "measured_ground",
+   "sample_key": "s5_ID_red_car",
+   "noise_seed": 1180040029,
+   "asset": "assets/ID_red_car/asset.ply",
+   "placement": "solarwm/ID_red_car/placement.json",
+   "ground": {
+    "fit": "shift",
+    "support": "ground",
+    "cameras": "measured",
+    "erase_near_object": true,
+    "erase_box": false,
+    "shadow": [
+     0.18,
+     0.2
+    ],
+    "occlude": true,
+    "pedestal_boxes": []
+   }
+  },
+  {
+   "object": "ID_three_figures_rear",
+   "seed": 1,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_ID_three_figures_rear",
+   "noise_seed": 1928085455,
+   "asset": "assets/ID_three_figures_rear/asset.ply",
+   "placement": "solarwm/ID_three_figures_rear/placement.json"
+  },
+  {
+   "object": "ID_three_figures_rear",
+   "seed": 2,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_ID_three_figures_rear",
+   "noise_seed": 1928085555,
+   "asset": "assets/ID_three_figures_rear/asset.ply",
+   "placement": "solarwm/ID_three_figures_rear/placement.json"
+  },
+  {
+   "object": "ID_two_children",
+   "seed": 1,
+   "recipe": "measured_ground",
+   "sample_key": "s5_ID_two_children",
+   "noise_seed": 1514051747,
+   "asset": "assets/ID_two_children/asset.ply",
+   "placement": "solarwm/ID_two_children/placement.json",
+   "ground": {
+    "fit": "top",
+    "support": "object_base",
+    "cameras": "measured",
+    "erase_near_object": true,
+    "erase_box": false,
+    "shadow": [
+     0.18,
+     0.2
+    ],
+    "occlude": true,
+    "pedestal_boxes": [
+     [
+      318,
+      412,
+      632,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "object": "ID_two_children",
+   "seed": 2,
+   "recipe": "measured_ground",
+   "sample_key": "s5_ID_two_children",
+   "noise_seed": 1514051847,
+   "asset": "assets/ID_two_children/asset.ply",
+   "placement": "solarwm/ID_two_children/placement.json",
+   "ground": {
+    "fit": "top",
+    "support": "object_base",
+    "cameras": "measured",
+    "erase_near_object": true,
+    "erase_box": false,
+    "shadow": [
+     0.18,
+     0.2
+    ],
+    "occlude": true,
+    "pedestal_boxes": [
+     [
+      318,
+      412,
+      632,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "object": "OOD_apollo11_cm",
+   "seed": 1,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_OOD_apollo11_cm",
+   "noise_seed": 531831846,
+   "asset": "assets/OOD_apollo11_cm/asset.ply",
+   "placement": "solarwm/OOD_apollo11_cm/placement.json"
+  },
+  {
+   "object": "OOD_apollo11_cm",
+   "seed": 2,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_OOD_apollo11_cm",
+   "noise_seed": 531831946,
+   "asset": "assets/OOD_apollo11_cm/asset.ply",
+   "placement": "solarwm/OOD_apollo11_cm/placement.json"
+  },
+  {
+   "object": "OOD_boeing_747",
+   "seed": 1,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_OOD_boeing_747",
+   "noise_seed": 2017048003,
+   "asset": "assets/OOD_boeing_747/asset.ply",
+   "placement": "solarwm/OOD_boeing_747/placement.json"
+  },
+  {
+   "object": "OOD_boeing_747",
+   "seed": 2,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_OOD_boeing_747",
+   "noise_seed": 2017048103,
+   "asset": "assets/OOD_boeing_747/asset.ply",
+   "placement": "solarwm/OOD_boeing_747/placement.json"
+  },
+  {
+   "object": "OOD_jet_ski",
+   "seed": 2,
+   "recipe": "own_scene",
+   "sample_key": "s5_OOD_jet_ski",
+   "noise_seed": 1909906787,
+   "asset": "assets/OOD_jet_ski/asset.ply",
+   "placement": "solarwm/OOD_jet_ski/placement.json",
+   "object_free_image": "scenes/OOD_jet_ski/object_free.png",
+   "scene_caption": "scenes/OOD_jet_ski/scene_caption.txt",
+   "ground": {
+    "fit": "floor",
+    "cameras": "planned",
+    "shadow": [
+     0.18,
+     0.2
+    ],
+    "pedestal_boxes": []
+   }
+  },
+  {
+   "object": "OOD_penny_farthing",
+   "seed": 2,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_OOD_penny_farthing",
+   "noise_seed": 1392041498,
+   "asset": "assets/OOD_penny_farthing/asset.ply",
+   "placement": "solarwm/OOD_penny_farthing/placement.json"
+  },
+  {
+   "object": "OOD_titanic",
+   "seed": 1,
+   "recipe": "measured_ground",
+   "sample_key": "s5_OOD_titanic",
+   "noise_seed": 976896972,
+   "asset": "assets/OOD_titanic/asset.ply",
+   "placement": "solarwm/OOD_titanic/placement.json",
+   "own_object_mask_extend_up": 0.06,
+   "ground": {
+    "fit": "top",
+    "support": "object_base",
+    "cameras": "measured",
+    "erase_near_object": false,
+    "erase_box": true,
+    "shadow": [
+     0.45,
+     0.35
+    ],
+    "occlude": true,
+    "pedestal_boxes": []
+   }
+  },
+  {
+   "object": "OOD_wiener_zeppelin",
+   "seed": 1,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_OOD_wiener_zeppelin",
+   "noise_seed": 2126950419,
+   "asset": "assets/OOD_wiener_zeppelin/asset.ply",
+   "placement": "solarwm/OOD_wiener_zeppelin/placement.json"
+  },
+  {
+   "object": "OOD_wiener_zeppelin",
+   "seed": 2,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_OOD_wiener_zeppelin",
+   "noise_seed": 2126950519,
+   "asset": "assets/OOD_wiener_zeppelin/asset.ply",
+   "placement": "solarwm/OOD_wiener_zeppelin/placement.json"
+  },
+  {
+   "object": "OOD_wright_flyer",
+   "seed": 1,
+   "recipe": "unguided_scene",
+   "sample_key": "s5_OOD_wright_flyer",
+   "noise_seed": 802449083,
+   "asset": "assets/OOD_wright_flyer/asset.ply",
+   "placement": "solarwm/OOD_wright_flyer/placement.json"
+  }
+ ]
+}

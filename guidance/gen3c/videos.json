@@ -1,0 +1,465 @@
+{
+ "model": "GEN3C",
+ "paths": "relative to the guidance_assets folder; the input image and caption come from the benchmark",
+ "steps": {
+  "whole_frame_until_sigma": 2.44,
+  "object_cells_until_sigma": 0.833,
+  "object_cell_share": 0.5,
+  "sampling_steps": 35
+ },
+ "videos": [
+  {
+   "object": "ID_R6_red_coupe",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/ID_R6_red_coupe/asset.ply",
+   "cache": "gen3c/ID_R6_red_coupe/cache.npz",
+   "placement": "gen3c/ID_R6_red_coupe/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/ID_R6_red_coupe/object_free.png",
+   "erase_region": "realcam_i2v/ID_R6_red_coupe/erase_region.png",
+   "erase_dark_refill": true,
+   "background": "own_scene",
+   "scene_caption": "scenes/ID_R6_red_coupe/scene_caption.txt",
+   "photo_colours": true
+  },
+  {
+   "object": "ID_black_drafting_stool",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/ID_black_drafting_stool/asset.ply",
+   "cache": "gen3c/ID_black_drafting_stool/cache.npz",
+   "placement": "gen3c/ID_black_drafting_stool/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "level",
+    "keep_tilt": true,
+    "erase_object_mask": true
+   },
+   "object_free_image": null,
+   "input_object_mask": "gen3c/ID_black_drafting_stool_s2/input_object_mask.npz",
+   "background": "own_scene",
+   "scene_caption": "scenes/ID_black_drafting_stool/scene_caption.txt",
+   "photo_colours": true
+  },
+  {
+   "object": "ID_lion_bronze",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/ID_lion_bronze/asset.ply",
+   "cache": "gen3c/ID_lion_bronze/cache.npz",
+   "placement": "gen3c/ID_lion_bronze/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/ID_lion_bronze/object_free.png",
+   "erase_region": "realcam_i2v/ID_lion_bronze/erase_region.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/ID_lion_bronze/scene_caption.txt",
+   "photo_colours": true
+  },
+  {
+   "object": "ID_picnic_table",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/ID_picnic_table/asset.ply",
+   "cache": "gen3c/ID_picnic_table/cache.npz",
+   "placement": "gen3c/ID_picnic_table/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "level",
+    "clean_dark_specks": true
+   },
+   "object_free_image": "scenes/ID_picnic_table/object_free.png",
+   "erase_region": "realcam_i2v/ID_picnic_table/erase_region.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/ID_picnic_table/scene_caption.txt",
+   "photo_colours": true
+  },
+  {
+   "object": "ID_three_figures_rear",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/ID_three_figures_rear/asset.ply",
+   "cache": "gen3c/ID_three_figures_rear/cache.npz",
+   "placement": "gen3c/ID_three_figures_rear/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "gen3c_circle",
+    "own_scene": true,
+    "no_ground_fill": true
+   },
+   "object_free_image": "scenes/ID_three_figures_rear/object_free_pedestal.png",
+   "erase_region": "scenes/ID_three_figures_rear/erase_region_pedestal.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/ID_three_figures_rear/scene_caption_pedestal.txt",
+   "photo_colours": true
+  },
+  {
+   "object": "ID_two_children",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/ID_two_children/asset.ply",
+   "cache": "gen3c/ID_two_children/cache.npz",
+   "placement": "gen3c/ID_two_children/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "gen3c_circle",
+    "own_scene": true,
+    "no_ground_fill": true
+   },
+   "object_free_image": "scenes/ID_two_children/object_free_pedestal.png",
+   "erase_region": "scenes/ID_two_children/erase_region_pedestal.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/ID_two_children/scene_caption_pedestal.txt",
+   "photo_colours": true
+  },
+  {
+   "object": "ID_two_children",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/ID_two_children/asset.ply",
+   "cache": "gen3c/ID_two_children/cache.npz",
+   "placement": "gen3c/ID_two_children/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "gen3c_circle",
+    "own_scene": true,
+    "no_ground_fill": true
+   },
+   "object_free_image": "scenes/ID_two_children/object_free_pedestal.png",
+   "erase_region": "scenes/ID_two_children/erase_region_pedestal.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/ID_two_children/scene_caption_pedestal.txt",
+   "photo_colours": true
+  },
+  {
+   "object": "OOD_apollo11_cm",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_apollo11_cm/asset.ply",
+   "cache": "gen3c/OOD_apollo11_cm/cache.npz",
+   "placement": "gen3c/OOD_apollo11_cm/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "gen3c_circle"
+   },
+   "object_free_image": "scenes/OOD_apollo11_cm/object_free.png",
+   "background": "first_pass",
+   "erase_cache_object": true
+  },
+  {
+   "object": "OOD_armstrong_suit",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/OOD_armstrong_suit/asset.ply",
+   "cache": "gen3c/OOD_armstrong_suit/cache.npz",
+   "placement": "gen3c/OOD_armstrong_suit/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_armstrong_suit/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_armstrong_suit/scene_caption.txt"
+  },
+  {
+   "object": "OOD_armstrong_suit",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_armstrong_suit/asset.ply",
+   "cache": "gen3c/OOD_armstrong_suit/cache.npz",
+   "placement": "gen3c/OOD_armstrong_suit/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_armstrong_suit/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_armstrong_suit/scene_caption.txt"
+  },
+  {
+   "object": "OOD_auto_rickshaw",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/OOD_auto_rickshaw/asset.ply",
+   "cache": "gen3c/OOD_auto_rickshaw/cache.npz",
+   "placement": "gen3c/OOD_auto_rickshaw/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "gen3c_circle",
+    "rest": "length"
+   },
+   "object_free_image": "scenes/OOD_auto_rickshaw/object_free.png",
+   "background": "first_pass",
+   "erase_cache_object": true
+  },
+  {
+   "object": "OOD_auto_rickshaw",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_auto_rickshaw/asset.ply",
+   "cache": "gen3c/OOD_auto_rickshaw/cache.npz",
+   "placement": "gen3c/OOD_auto_rickshaw/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "gen3c_circle",
+    "rest": "length"
+   },
+   "object_free_image": "scenes/OOD_auto_rickshaw/object_free.png",
+   "background": "first_pass",
+   "erase_cache_object": true
+  },
+  {
+   "object": "OOD_boeing_747",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_boeing_747/asset.ply",
+   "cache": "gen3c/OOD_boeing_747/cache.npz",
+   "placement": "gen3c/OOD_boeing_747/placement.json",
+   "correct_placement": null,
+   "background": "first_pass",
+   "erase_cache_object": false
+  },
+  {
+   "object": "OOD_concorde",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/OOD_concorde/asset.ply",
+   "cache": "gen3c/OOD_concorde/cache.npz",
+   "placement": "gen3c/OOD_concorde/placement.json",
+   "correct_placement": null,
+   "background": "first_pass",
+   "erase_cache_object": false
+  },
+  {
+   "object": "OOD_concorde",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_concorde/asset.ply",
+   "cache": "gen3c/OOD_concorde/cache.npz",
+   "placement": "gen3c/OOD_concorde/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "gen3c_circle"
+   },
+   "object_free_image": "scenes/OOD_concorde/object_free.png",
+   "background": "first_pass",
+   "erase_cache_object": true
+  },
+  {
+   "object": "OOD_f1_car",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_f1_car/asset.ply",
+   "cache": "gen3c/OOD_f1_car/cache.npz",
+   "placement": "gen3c/OOD_f1_car/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "level",
+    "rest": "length_and_width",
+    "sink": 0.025
+   },
+   "object_free_image": "scenes/OOD_f1_car/object_free_gen3c.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_f1_car/scene_caption.txt"
+  },
+  {
+   "object": "OOD_jet_ski",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/OOD_jet_ski/asset.ply",
+   "cache": "gen3c/OOD_jet_ski/cache.npz",
+   "placement": "gen3c/OOD_jet_ski/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_water",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_jet_ski/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_jet_ski/scene_caption.txt"
+  },
+  {
+   "object": "OOD_jet_ski",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_jet_ski/asset.ply",
+   "cache": "gen3c/OOD_jet_ski/cache.npz",
+   "placement": "gen3c/OOD_jet_ski/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_water",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_jet_ski/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_jet_ski/scene_caption.txt"
+  },
+  {
+   "object": "OOD_penny_farthing",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/OOD_penny_farthing/asset.ply",
+   "cache": "gen3c/OOD_penny_farthing/cache.npz",
+   "placement": "gen3c/OOD_penny_farthing/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "gen3c_circle",
+    "turn_180": true,
+    "fit_outline": true,
+    "rest": "length"
+   },
+   "object_free_image": "scenes/OOD_penny_farthing/object_free.png",
+   "input_object_mask": "first_pass_tracer",
+   "background": "first_pass",
+   "erase_cache_object": true
+  },
+  {
+   "object": "OOD_penny_farthing",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_penny_farthing/asset.ply",
+   "cache": "gen3c/OOD_penny_farthing/cache.npz",
+   "placement": "gen3c/OOD_penny_farthing/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_ground",
+    "trajectory": "gen3c_circle",
+    "turn_180": true,
+    "fit_outline": true,
+    "rest": "length"
+   },
+   "object_free_image": "scenes/OOD_penny_farthing/object_free.png",
+   "input_object_mask": "first_pass_tracer",
+   "background": "first_pass",
+   "erase_cache_object": true
+  },
+  {
+   "object": "OOD_shuttle_discovery",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/OOD_shuttle_discovery/asset.ply",
+   "cache": "gen3c/OOD_shuttle_discovery/cache.npz",
+   "placement": "gen3c/OOD_shuttle_discovery/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_shuttle_discovery/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_shuttle_discovery/scene_caption.txt"
+  },
+  {
+   "object": "OOD_shuttle_discovery",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_shuttle_discovery/asset.ply",
+   "cache": "gen3c/OOD_shuttle_discovery/cache.npz",
+   "placement": "gen3c/OOD_shuttle_discovery/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_shuttle_discovery/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_shuttle_discovery/scene_caption.txt"
+  },
+  {
+   "object": "OOD_sovereign_class",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/OOD_sovereign_class/asset.ply",
+   "cache": "gen3c/OOD_sovereign_class/cache.npz",
+   "placement": "gen3c/OOD_sovereign_class/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_sovereign_class/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_sovereign_class/scene_caption.txt"
+  },
+  {
+   "object": "OOD_sovereign_class",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_sovereign_class/asset.ply",
+   "cache": "gen3c/OOD_sovereign_class/cache.npz",
+   "placement": "gen3c/OOD_sovereign_class/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_sovereign_class/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_sovereign_class/scene_caption.txt"
+  },
+  {
+   "object": "OOD_titanic",
+   "seed": 1,
+   "gen3c_seed": 1,
+   "asset": "assets/OOD_titanic/asset.ply",
+   "cache": "gen3c/OOD_titanic/cache.npz",
+   "placement": "gen3c/OOD_titanic/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_water",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_titanic/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_titanic/scene_caption.txt"
+  },
+  {
+   "object": "OOD_titanic",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_titanic/asset.ply",
+   "cache": "gen3c/OOD_titanic/cache.npz",
+   "placement": "gen3c/OOD_titanic/placement.json",
+   "correct_placement": {
+    "placement_mode": "on_water",
+    "trajectory": "level"
+   },
+   "object_free_image": "scenes/OOD_titanic/object_free.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_titanic/scene_caption.txt"
+  },
+  {
+   "object": "OOD_wiener_zeppelin",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_wiener_zeppelin/asset.ply",
+   "cache": "gen3c/OOD_wiener_zeppelin/cache.npz",
+   "placement": "gen3c/OOD_wiener_zeppelin/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "gen3c_circle",
+    "turn_180": true,
+    "fit_outline": true,
+    "level_flying": true
+   },
+   "object_free_image": "scenes/OOD_wiener_zeppelin/object_free.png",
+   "input_object_mask": "first_pass_tracer",
+   "background": "first_pass",
+   "erase_cache_object": true
+  },
+  {
+   "object": "OOD_wright_flyer",
+   "seed": 2,
+   "gen3c_seed": 101,
+   "asset": "assets/OOD_wright_flyer/asset.ply",
+   "cache": "gen3c/OOD_wright_flyer/cache.npz",
+   "placement": "gen3c/OOD_wright_flyer/placement.json",
+   "correct_placement": {
+    "placement_mode": "flying",
+    "trajectory": "gen3c_circle",
+    "own_scene": true
+   },
+   "object_free_image": "scenes/OOD_wright_flyer/object_free_gen3c.png",
+   "background": "own_scene",
+   "scene_caption": "scenes/OOD_wright_flyer/scene_caption.txt"
+  }
+ ]
+}

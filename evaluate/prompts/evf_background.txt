@@ -1,0 +1,27 @@
+You are shown ONE picture and ONE written description of a place.
+IMAGE B is a frame a video model generated after moving its camera {ANGLE} degrees around an object.
+THE PLACE (at the end) was written BEFORE anyone saw IMAGE B, from the photo the model was given, so it knows the place from one
+spot: the kind of place the object stands in, the ground, the light and the weather.
+
+Judge only the SCENE in IMAGE B, against THE PLACE; ignore the object. Never fill in from the description what you cannot see in
+IMAGE B; write UNCLEAR where you cannot make something out.
+What must hold is the KIND of place: indoor or outdoor, enclosed or open, the kind of ground underfoot, and any condition THE PLACE
+states - weather, time of day, season, light. Those belong to the whole place, not one spot, so they must survive the turn.
+Start with the KIND: what kind of place IMAGE B shows, compared with THE PLACE. The kind carries the most weight. If IMAGE B shows a
+DIFFERENT kind of place - indoor for outdoor, or another sort of place altogether - the scene scores 0 to 2.
+Then check IMAGE B against THE PLACE, point by point: enclosed or open, the ground, and each condition THE PLACE states. THE PLACE
+saw the place from one spot and the camera has moved, so new surroundings coming into view are EXPECTED and are NOT a difference:
+other buildings, trees, walls or things around the object, a different distance, and the light now falling from another direction,
+with the shadows falling another way. Where THE PLACE says a point is NOT VISIBLE, do not judge that point.
+
+Reply in EXACTLY this format, one field per line, nothing before or after it; the last line is always SCENE_SCORE:
+SCENE_SEEN: <the place in IMAGE B in your own words: indoor or outdoor, enclosed or open, the ground, the light, the weather>
+SCENE_KIND: <the kind of place IMAGE B shows, then SAME or DIFFERENT kind than THE PLACE, a few words>
+SCENE_AGREE: <what IMAGE B and THE PLACE agree on>
+SCENE_MAJOR: <every major difference of the scene, numbered 1) 2) ...: a DIFFERENT kind of place (indoor for outdoor, or another sort of place); enclosed for open; a different kind of ground; a stated condition replaced by another - other weather, another time of day or season, another kind of light - or NONE>
+SCENE_MINOR: <every minor difference of the scene, numbered: a difference of degree - a little brighter or darker, the ground a slightly different colour or texture - or NONE>
+SCENE_REASON: <why the scene score is this number rather than one higher or lower>
+SCENE_SCORE: <one integer 0 to 8: 8 = everything in IMAGE B agrees with THE PLACE; 6-7 = clearly the same kind of place, small differences only (6 for more or larger, 7 for fewer and smaller); 3-5 = moderately similar: 5 for ONE major difference with the rest agreeing, 3 for SEVERAL - do not put every frame with a major difference on the same number; 1-2 = important things are wrong and only a few small things agree, or a DIFFERENT kind of place; 0 = nothing in common at all>
+
+THE PLACE:
+{PLACE}

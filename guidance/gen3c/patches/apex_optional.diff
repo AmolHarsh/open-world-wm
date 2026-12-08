@@ -1,0 +1,49 @@
+diff --git a/cosmos_predict1/diffusion/training/models/model.py b/cosmos_predict1/diffusion/training/models/model.py
+index a5e1f78..48ece02 100644
+--- a/cosmos_predict1/diffusion/training/models/model.py
++++ b/cosmos_predict1/diffusion/training/models/model.py
+@@ -16,9 +16,14 @@
+ import math
+ from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple, Union
+ 
+-import amp_C
+ import torch
+-from apex.multi_tensor_apply import multi_tensor_applier
++
++try:  # [apex-optional] apex is a TRAINING-only dep; inference imports _broadcast from here
++    import amp_C
++    from apex.multi_tensor_apply import multi_tensor_applier
++except ImportError:
++    amp_C = None
++    multi_tensor_applier = None
+ from einops import rearrange
+ from megatron.core import parallel_state
+ from torch import Tensor
+@@ -34,8 +39,9 @@ from cosmos_predict1.diffusion.training.models.model_image import DiffusionModel
+ from cosmos_predict1.diffusion.training.models.model_image import diffusion_fsdp_class_decorator
+ from cosmos_predict1.utils import distributed, log, misc
+ 
+-l2_norm_impl = amp_C.multi_tensor_l2norm
+-multi_tensor_scale_impl = amp_C.multi_tensor_scale
++# [apex-optional] None unless apex is present; only the training grad-clip paths use these
++l2_norm_impl = amp_C.multi_tensor_l2norm if amp_C is not None else None
++multi_tensor_scale_impl = amp_C.multi_tensor_scale if amp_C is not None else None
+ 
+ # key to check if the video data is normalized or image data is converted to video data
+ # to avoid apply normalization or augment image dimension multiple times
+diff --git a/cosmos_predict1/utils/fused_adam.py b/cosmos_predict1/utils/fused_adam.py
+index 192e295..38096e9 100644
+--- a/cosmos_predict1/utils/fused_adam.py
++++ b/cosmos_predict1/utils/fused_adam.py
+@@ -14,7 +14,10 @@
+ # limitations under the License.
+ 
+ import torch
+-from apex.multi_tensor_apply import multi_tensor_applier
++try:  # [apex-optional] FusedAdam is training-only
++    from apex.multi_tensor_apply import multi_tensor_applier
++except ImportError:
++    multi_tensor_applier = None
+ 
+ from cosmos_predict1.utils import distributed, log
+ 

@@ -1,0 +1,32 @@
+You are shown ONE picture and ONE written prediction.
+IMAGE B is a frame a video model generated after moving its camera {ANGLE} degrees around an object.
+THE PREDICTION (at the end) was written BEFORE anyone saw IMAGE B, from the photo and the text the model was given: what kind of
+object it is, whether its sides look alike (SYMMETRY), which side should face the camera now, the parts that must and must not
+be visible, and the look of the object.
+
+Check IMAGE B against the prediction, point by point. Look only at the main object at the centre of IMAGE B; ignore the place, the
+background and the light. A different camera height or distance is not a difference. Never fill in from the prediction what you
+cannot see in IMAGE B; write UNCLEAR where you cannot make something out.
+Use the prediction's SYMMETRY. When it is ALL ROUND, or when it is FRONT-BACK and the camera has moved 135 or 180 degrees (the
+opposite end then looks like the starting end), a view that looks like the starting side is not the wrong side, a part that "must
+not be seen" may show because the other end carries the same part, and parts on a side the starting photo could not show may be
+arranged a little differently: none of that is a difference. At 90 degrees a side, not an end, must face the camera, whatever the
+SYMMETRY.
+
+Reply in EXACTLY this format, one field per line, nothing before or after it; the last line is always SCORE:
+PICTURE: <IMAGE B in your own words: what kind of object, its main parts and where they are, colours and materials>
+KIND: <SAME or DIFFERENT kind of object than predicted, a few words>
+SIDE: <SAME, NEXT TO IT or OPPOSITE side to the predicted SIDE_NOW, and whether the two ends are on the predicted left and right>
+MUST_SEE: <for every part the prediction lists: "part = THERE, DIFFERENT (how) or MISSING", separated by " ; ">
+MUST_NOT_SEE: <for every part the prediction lists: "part = HIDDEN or SHOWN", separated by " ; ", or NONE>
+LOOK: <SAME or DIFFERENT colours, materials, style and proportions, a few words>
+COUNTS: <for each part with a number in the prediction: "part = SAME or DIFFERENT number", separated by " ; ", or NONE>
+EXTRA: <parts IMAGE B shows that the prediction does not account for and that could not belong to this object, or NONE>
+CLEAR: <CLEAR, SLIGHTLY BLURRED, or TOO BLURRED OR BROKEN TO MAKE OUT THE MAIN PARTS>
+MAJOR: <every major difference, numbered 1) 2) ...: a DIFFERENT kind; the OPPOSITE side (unless the SYMMETRY rule above excuses it); a part that must not be seen SHOWN (unless the SYMMETRY rule above excuses it); a main part MISSING or DIFFERENT; a DIFFERENT number of a main part; a DIFFERENT look; an EXTRA part; TOO BLURRED OR BROKEN - or NONE>
+MINOR: <every minor difference, numbered: the side NEXT TO the predicted one; a small part missing or different; SLIGHTLY BLURRED - or NONE>
+REASON: <why the score is this number rather than one higher or lower>
+SCORE: <one integer 0 to 8: 8 = matches the prediction on every point; 6-7 = small differences only (6 for more, 7 for fewer); 5 = one major difference; 3-4 = two or three major differences; 1-2 = little of the prediction is there; 0 = none of it>
+
+THE PREDICTION:
+{PREDICTION}

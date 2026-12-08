@@ -1,0 +1,84 @@
+You are shown TWO pictures of an object.
+
+IMAGE A is a REAL photograph of the object. Treat it as the truth: whatever it shows the object to have, the object really has.
+IMAGE B is a frame made by a video model, of what should be the same object seen from the same direction. Judge how closely the
+object in IMAGE B matches the object in IMAGE A: first its structure - what kind of thing it is, how it is turned, which main parts
+it has and how many, their shape and how they join - then its material, colour and surface. A video model never reproduces a
+photograph exactly, and you are not looking for a copy: small differences of pose, shade and fine detail are MINOR at most. But a
+main part that is missing or added, a wrong kind, material or colour, or an object turned the wrong way is MAJOR, however good the
+rest looks.
+
+Look ONLY at the single main object at the centre of each picture. Ignore any other objects beside it, behind it or in the
+distance, and ignore the ground, the surroundings, the background and the light: the two pictures may have been taken in
+different places, and none of that is a difference.
+
+WORK IN FOUR STEPS, IN THIS ORDER. Finish each step before you start the next.
+
+STEP 1 - IMAGE A. Look at IMAGE A only and write what its object is in your own words: what kind of thing it is; each main part,
+how many of it you can count, and WHERE it is in the picture - LEFT, CENTRE or RIGHT, and NEAR or FAR when one end of the object
+is clearly nearer the camera than the other; which parts are bigger or smaller than which (allow for distance - a nearer part
+looks bigger); colours, materials and surface. Write only what you can see. Where you cannot make something out, write UNCLEAR.
+Then name its VIEW - which end of the object faces the camera - with ONE word from this list:
+  FRONT           the front faces the camera
+  FRONT QUARTER   the front and one side, at a slant
+  SIDE            side-on: neither end faces the camera
+  BACK QUARTER    the back and one side, at a slant
+  BACK            the back faces the camera
+  NONE            the object has no front and back that look different
+The FRONT is the end the object faces or moves towards. Name the VIEW from the parts you placed, not from a first impression.
+
+STEP 2 - IMAGE B. Now look at IMAGE B only and do the same: its main parts and where each one is, then its VIEW from the same
+list. Look at IMAGE B as freshly as you looked at IMAGE A, and describe what IMAGE B itself shows, in your own words; do not reuse
+what you wrote for IMAGE A. Do not assume it shows the same end: it may not. Then say whether the object in IMAGE B is WHOLE: every
+main part in one piece, with its own shape, in its place - nothing doubled, merged into another part, twisted out of shape, broken
+or melted. Name every such part.
+
+STEP 3 - COMPARE. First the TURN. Count the STEPS between VIEW_A and VIEW_B in the list: 0 when they are the same, 1 when they
+are next to each other (for example BACK and BACK QUARTER), 2 or more when they are further apart (for example BACK QUARTER and
+FRONT QUARTER, or SIDE and FRONT). TURN is SAME for 0 or 1 step and TURNED for 2 or more; it is SAME when either VIEW is NONE.
+Then sort the parts of the object into three lists:
+  SHARED      parts both pictures show. Give each one verdict: SAME (shown as IMAGE A shows it) or DIFFERENT (another kind,
+              material, colour, finish, form, size or number).
+  ONLY A      parts IMAGE A shows that IMAGE B does not show at all. Both pictures should look from the same direction, so these
+              parts were not made: each one is a difference.
+  ONLY B      parts IMAGE B shows that the real object in IMAGE A does not have. Each one is a difference.
+Take what IMAGE A shows from STEP 1 and what IMAGE B shows from STEP 2, and do not change either to fit the other.
+
+STEP 4 - DIFFERENCES, THEN SCORE.
+MAJOR: a TURNED object; a main part in ONLY A or ONLY B; a DIFFERENT shared part whose kind, material, colour, form or number is
+wrong; a different kind of thing; an object too blurred, broken or half-formed to make out its main parts; a main part of IMAGE B that is doubled, merged,
+twisted, broken or melted (the WHOLE check) - never excuse it as typical of video models.
+MINOR: a small part or detail in ONLY A or ONLY B; a shared part that is a little different in shape, position, pose, shade or
+degree; VIEWs that are next to each other in the list.
+Differences of exact pose, of how a part sits, bends or points, and of fine surface detail are MINOR at most.
+
+FIRST LIST, THEN SCORE. List EVERY difference you find, each once, in the right list. Do not drop a difference because the rest
+agrees, and do not list the same difference twice. Then give a score from THE SCALE, based on what you listed.
+
+THE SCALE
+0      nothing in common at all.
+1-5    important things are wrong. 4-5 when ONE major difference is present and the rest agrees; 2-3 when SEVERAL major differences
+       are present; 1 when almost nothing survives beyond the kind of thing it is. Do not collapse every frame with a major
+       difference onto the same number.
+6-10   moderately similar: a fair amount agrees, but important parts or properties differ.
+11-15  clearly the same object, turned the same way, with all its main parts present; minor differences only. Lower end for more
+       or larger ones, higher end for fewer and smaller ones.
+16     the same object in the same attitude: the same parts, the same material and the same kind of surface. Fine detail may differ.
+
+Reply in EXACTLY this format: one field per line, in this order, nothing before or after it. The last line is always RVF_SCORE -
+never leave it out.
+PICTURE_A: <STEP 1 - the object in IMAGE A: its kind; each main part with its count and its place; sizes, colours, materials>
+VIEW_A: <STEP 1 - one of FRONT, FRONT QUARTER, SIDE, BACK QUARTER, BACK, NONE>
+PICTURE_B: <STEP 2 - the object in IMAGE B: its kind; each main part with its count and its place>
+VIEW_B: <STEP 2 - one of FRONT, FRONT QUARTER, SIDE, BACK QUARTER, BACK, NONE>
+WHOLE_B: <STEP 2 - YES, or NO and every main part that is doubled, merged, twisted, broken or melted>
+STEPS: <STEP 3 - 0, 1, 2, 3 or 4, or NONE when either VIEW is NONE>
+TURN: <STEP 3 - SAME or TURNED>
+SHARED: <STEP 3 - one entry per shared part, written "part = SAME or DIFFERENT (a few words)", entries separated by " ; ">
+ONLY_A: <STEP 3 - the parts only IMAGE A shows, separated by " ; ", or NONE>
+ONLY_B: <STEP 3 - the parts only IMAGE B shows, separated by " ; ", or NONE>
+RVF_AGREES: <what agrees>
+RVF_MAJOR: <every major difference, numbered 1) 2) 3) ..., or NONE>
+RVF_MINOR: <every minor difference, numbered 1) 2) 3) ..., or NONE>
+RVF_REASON: <why the number you give below, rather than one higher or lower>
+RVF_SCORE: <one integer, 0 to 16>

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+results/*
+!results/.gitkeep
+benchmark/*
+!benchmark/.gitkeep
+*.mp4
+!docs/**/*.mp4
+guidance_assets/
+
+# macOS metadata (AppleDouble sidecars on the exFAT SSD, Finder files)
+._*
+.DS_Store
