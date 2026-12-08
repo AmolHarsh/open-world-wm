@@ -57,8 +57,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
       <a class="btn" href="https://huggingface.co/datasets/amolharsh/OpenWorldWM_Dataset">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>Dataset</a>
-      <a class="btn solid" href="#video">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Video</a>
     </nav>
   </div>
 
@@ -109,7 +107,7 @@
   </div>
 </section>
 
-<section id="abstract" class="tint">
+<section id="abstract">
   <div class="wide">
     <h2 data-reveal>Abstract</h2>
     <div class="abstract-wrap" data-reveal>
@@ -122,17 +120,6 @@
         <summary>Read the full abstract</summary>
         <p>Video world models are increasingly explored as simulators for robotics, autonomous driving, and content creation. In such scenarios, they must generate plausible scene appearances from previously unseen viewpoints, while preserving the identity of objects as the camera moves. This capability is particularly challenging in open-world environments, where objects may differ substantially from those encountered during training. However, whether current world models preserve scene and object consistency equally well for familiar and unfamiliar inputs remains largely unexplored. To address this question, we introduce a benchmark that pairs familiar objects drawn from the training data of every model we test, with unfamiliar objects whose input images we verify to be far from the models' camera-control training data. Each model orbits the camera 360° around the object from a single input image and caption. We evaluate the generated views using two complementary metrics. Reference-View Fidelity (RVF) compares generated views against ground-truth images, whereas Expected-View Fidelity (EVF) assesses consistency against predefined expectations without requiring ground-truth references. Our evaluation reveals a substantial familiarity gap. Across five open-weight models, the background is preserved in 90% of reached views but the object in only 38%, thereby highlighting a fundamental discrepancy between scene and object consistency. Moreover, familiar objects outperform unfamiliar ones by 13.9 points and 16.8 points on RVF and EVF, respectively. We further propose a training-free 3D guidance method that synthesizes the unseen views, lifts them to a 3D asset, and uses it to condition each model. Across more than 100 flagged failure cases, our approach improves RVF from 26.3 to 59.2 and EVF from 29.9 to 76.4, while narrowing the familiarity gap from 13.9 to 4.8 RVF and from 16.8 to 2.6 EVF points. We hope our simple and effective training-free guidance approach will serve as a solid baseline and help ease future research in open-world video world models.</p>
       </details>
-    </div>
-  </div>
-</section>
-
-<section id="video">
-  <div class="wide">
-    <h2 data-reveal>Video</h2>
-    <div class="player" data-reveal>
-      <video controls playsinline preload="metadata" width="1280" height="720" poster="static/videos/overview.jpg">
-        <source src="static/videos/overview.mp4" type="video/mp4">
-      </video>
     </div>
   </div>
 </section>
