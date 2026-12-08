@@ -61,6 +61,20 @@ python -m evaluate.run --views views.csv --out results/regrade --compare results
 
 `views.csv` has the columns `views`, `object`, `model`, `seed` and `guidance`. Each `views` folder holds `az045.png` to `az180.png`, and a missing file is an unreached view. `--compare` reports how many of the new scores equal those of another scores file.
 
+## The familiarity gap
+
+```bash
+python -m evaluate.gap results/eval/scores.csv
+```
+
+For each model in the scores file, the command prints the mean score of the familiar and of the unfamiliar objects on RVF and EVF, and the gap between them, as in Sec. 4 of the paper.
+- Only the videos without guidance count.
+- A video's score is the mean of its four views, and an object's score is the mean of its videos over all seeds.
+- The gap is the mean of the familiar objects minus that of the unfamiliar ones. Its p-value is the one-sided bootstrap over objects with 200,000 resamples.
+- A video that lacks a view or a score is left out and listed. `--model` keeps one model, and can be repeated.
+
+On the released `results/scores.csv`, the command prints the gap of each of the five models, as in the paper. The familiar objects come from DL3DV, so the gap measures familiarity for a model whose camera-control training data includes DL3DV.
+
 ## Software
 
 - **Camera.** The Pi3 code at commit `9fa3ddb3` (https://github.com/yyfz/Pi3), importable as `pi3`, with the `yyfz233/Pi3X` weights.

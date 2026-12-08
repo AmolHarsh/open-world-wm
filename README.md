@@ -61,7 +61,7 @@ We further propose a training-free 3D guidance method. It synthesizes the unseen
 
 | Folder | What it holds |
 |---|---|
-| `evaluate/` | The evaluation: the one command (`run.py`), camera probe (`camera.py`), choice and cutting of the graded views (`frames.py`), and the RVF and EVF judges with their prompts (`judge.py`, `prompts/`) |
+| `evaluate/` | The evaluation: the one command (`run.py`), camera probe (`camera.py`), choice and cutting of the graded views (`frames.py`), the RVF and EVF judges with their prompts (`judge.py`, `prompts/`), and the familiarity gap of each model (`gap.py`) |
 | `paper/` | `main_claims.py` recomputes the paper's main claims from the released scores |
 | `generate/` | Wrappers that run the five models on the benchmark, with the camera paths, sizes and seeds of the paper |
 | `guidance/` | The training-free 3D guidance: the shared steps from the input image to the 3D asset, and the guidance of each model |
@@ -117,6 +117,14 @@ python -m evaluate.run --videos videos.csv --out results/eval
 4. **Scores.** `results/eval/scores.csv` gets one row per view, with the columns of `results/scores.csv`.
 
 A view the camera never reaches scores 0. The command lists these views so that each one can be checked by eye. A video's score is the mean of its four views. Scores are reported as percentages of each metric's maximum (RVF 16, EVF 8). `evaluate/README.md` gives the options, the settings per model and the software versions.
+
+A second command prints each model's familiar and unfamiliar scores and the familiarity gap, with the bootstrap test of the paper:
+
+```bash
+python -m evaluate.gap results/eval/scores.csv
+```
+
+The familiar objects come from DL3DV, so the gap measures familiarity for a model whose camera-control training data includes DL3DV.
 
 ## 📝 Citation
 
