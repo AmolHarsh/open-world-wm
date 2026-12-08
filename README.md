@@ -1,12 +1,49 @@
-# Towards Open-World Video World Models: A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance
+<div align="center">
 
-Amol Harsh<sup>1</sup>, Jean Lahoud<sup>1</sup>, Rao Muhammad Anwer<sup>1,2</sup>, Hisham Cholakkal<sup>1</sup>, Vineeth N Balasubramanian<sup>3</sup>, Salman Khan<sup>1,4</sup>, Fahad Shahbaz Khan<sup>1,5</sup>
+<img src="docs/static/images/logo.svg" alt="A world of points with a camera orbiting it" width="140">
 
-<sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence, <sup>2</sup>Aalto University, <sup>3</sup>Microsoft Research India, <sup>4</sup>Australian National University, <sup>5</sup>Linköping University
+# Towards Open-World Video World Models:<br>A Benchmark for Scene and Object Consistency<br>and Training-Free 3D Guidance
 
-**[Project page](https://amolharsh.github.io/open-world-wm/) · [Dataset](https://huggingface.co/datasets/amolharsh/OpenWorldWM_Dataset)**
+![arXiv](https://img.shields.io/badge/arXiv-coming_soon-b31b1b.svg?logo=arxiv&logoColor=white)
+[![Project Page](https://img.shields.io/badge/Project-Website-1e6cb6.svg)](https://amolharsh.github.io/open-world-wm/)
+[![Dataset](https://img.shields.io/badge/Dataset-HuggingFace-fcd734.svg?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/amolharsh/OpenWorldWM_Dataset)
+[![License](https://img.shields.io/badge/License-Apache--2.0-4caf50.svg)](LICENSE)
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
+
+---
+
+**Amol Harsh<sup>1</sup> · Jean Lahoud<sup>1</sup> · Rao Muhammad Anwer<sup>1,2</sup> · Hisham Cholakkal<sup>1</sup> · Vineeth N Balasubramanian<sup>3</sup> · Salman Khan<sup>1,4</sup> · Fahad Shahbaz Khan<sup>1,5</sup>**
+
+<sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence · <sup>2</sup>Aalto University · <sup>3</sup>Microsoft Research India · <sup>4</sup>Australian National University · <sup>5</sup>Linköping University
+
+This benchmark tests whether a **video world model** preserves the identity of an object when the camera reveals its **unseen sides**, and whether this depends on the object being part of the model's **training distribution**. Across **five open-weight models**, the background is preserved in **90%** of reached views but the object in only **38%**. Familiar objects outperform unfamiliar ones by **13.9 points on RVF** and **16.8 points on EVF**, and our **training-free 3D guidance** narrows this gap to **4.8** and **2.6 points**.
+
+</div>
+
+---
+
+The release includes:
+- **The benchmark**: input images, captions, expectations, background descriptions and reference views (the DL3DV and Tanks and Temples images are rebuilt by `fetch_frames.py`)
+- **One-command evaluation**: camera poses from **Pi3X**, then the **RVF** and **EVF** judges grade the views at 45°, 90°, 135° and 180°
+- **Training-free 3D guidance** for **GEN3C**, **Uni3C**, **SANA-WM**, **SolarWM** and **RealCam-I2V**
+- **The released scores**, from which one command recomputes the paper's main claims
+
+## 📢 News
+
+- **[Released 🎉]** Code, benchmark data and scores, with the [project page](https://amolharsh.github.io/open-world-wm/) and the [dataset on Hugging Face](https://huggingface.co/datasets/amolharsh/OpenWorldWM_Dataset).
+- **[Coming soon]** The paper on arXiv.
+
+## 🌍 Overview
+
+![Familiar and unfamiliar objects in the five models: input image, reference view and generated view](docs/static/images/teaser.jpg)
 
 Video world models are increasingly explored as simulators for robotics, autonomous driving, and content creation. They must generate plausible scene appearances from previously unseen viewpoints, while preserving the identity of objects as the camera moves.
+
+**Video world models preserve familiar objects more often than unfamiliar ones.** Each column shows one model on a familiar object from the model's training data (top), and on an unfamiliar object (bottom).
+
+## 🧭 Benchmark
+
+![The benchmark: input photo and caption, a 360° orbit, camera poses from Pi3X, views at 45° to 180°, graded with RVF and EVF](docs/static/images/pipeline.jpg)
 
 This benchmark pairs familiar objects, drawn from the training data of every model we test, with unfamiliar objects whose input images we verify to be far from the models' camera-control training data. Each model orbits the camera 360° around the object from a single input image and caption. The generated views are evaluated with two complementary metrics:
 - **Reference-View Fidelity (RVF)** compares generated views against ground-truth images.
@@ -14,9 +51,13 @@ This benchmark pairs familiar objects, drawn from the training data of every mod
 
 Across five open-weight models, the background is preserved in 90% of reached views but the object in only 38%. Familiar objects outperform unfamiliar ones by 13.9 points on RVF and 16.8 points on EVF.
 
+## ✨ Training-Free 3D Guidance
+
+![Without and with 3D guidance, one unfamiliar object per model, with the RVF and EVF scores of each view](docs/static/images/guidance.jpg)
+
 We further propose a training-free 3D guidance method. It synthesizes the unseen views, lifts them to a 3D asset, and uses that asset to condition each model. On the flagged failure cases, it improves RVF from 26.3 to 59.2 and EVF from 29.9 to 76.4. It also narrows the familiarity gap from 13.9 to 4.8 RVF points and from 16.8 to 2.6 EVF points.
 
-## Contents
+## 🗂️ Contents
 
 | Folder | What it holds |
 |---|---|
@@ -28,7 +69,7 @@ We further propose a training-free 3D guidance method. It synthesizes the unseen
 | `benchmark/` | Where the benchmark data from the dataset repository goes |
 | `results/` | Where `scores.csv` from the dataset repository goes |
 
-## Data
+## 📦 Data
 
 The benchmark and the results are in the [dataset repository](https://huggingface.co/datasets/amolharsh/OpenWorldWM_Dataset):
 - **The benchmark:** input images, captions, expectations, background descriptions and reference views.
@@ -45,7 +86,7 @@ hf download amolharsh/OpenWorldWM_Dataset --repo-type dataset --include "benchma
 
 The input images and reference views of the familiar objects and the Truck are not in the dataset repository, because the DL3DV and Tanks and Temples terms do not allow sharing them. `benchmark_build/fetch_frames.py` rebuilds these 126 files from your own copies of the two datasets (`benchmark_build/README.md`).
 
-## Install
+## 🚀 Install
 
 ```bash
 pip install -r requirements.txt
@@ -53,7 +94,7 @@ pip install -r requirements.txt
 
 The camera probe also needs the Pi3 code (https://github.com/yyfz/Pi3, commit `9fa3ddb3`) importable as `pi3`. The judge, Qwen3.8-27B, needs about 58 GB of GPU memory in bf16. `evaluate/README.md` lists the versions of our runs.
 
-## Reproduce the main claims
+## 📊 Reproduce the main claims
 
 ```bash
 python paper/main_claims.py results/scores.csv
@@ -61,7 +102,7 @@ python paper/main_claims.py results/scores.csv
 
 This prints the familiarity gap (all five models, each model and each angle) and the effect of 3D guidance (Table 3 and Sec. 5).
 
-## Evaluate a model
+## 🎯 Evaluate a model
 
 The model orbits the camera 360° around the object from the input image and caption. One command grades its videos:
 
@@ -77,7 +118,7 @@ python -m evaluate.run --videos videos.csv --out results/eval
 
 A view the camera never reaches scores 0. The command lists these views so that each one can be checked by eye. A video's score is the mean of its four views. Scores are reported as percentages of each metric's maximum (RVF 16, EVF 8). `evaluate/README.md` gives the options, the settings per model and the software versions.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @article{harsh2026openworld,
@@ -88,7 +129,7 @@ A view the camera never reaches scores 0. The command lists these views so that 
 }
 ```
 
-## License
+## 📄 License
 
 The code in this repository is released under the [Apache License 2.0](LICENSE).
 The benchmark data on Hugging Face has its own licence, stated in its dataset card.

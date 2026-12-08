@@ -444,3 +444,9 @@
     });
   }
 })();
+
+// Background orbit dots: hold them still for readers who ask for less motion.
+(function () {
+  var rings = document.querySelector(".bg-fx svg");
+  if (rings && rings.pauseAnimations && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) rings.pauseAnimations();
+})();

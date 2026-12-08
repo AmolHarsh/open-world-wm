@@ -400,3 +400,88 @@ footer p { margin: 0; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .chart .bar, .chart .val, .orbit-strip figure { transition: none; }
 }
+
+/* ---------- Moving background behind the light sections ---------- */
+/* Soft teal, amber and blue glows drift slowly, over a faint dot grid, with two orbit
+   rings that a teal and an amber dot travel around. Only transforms animate. */
+body { background: #f3f6f9; }
+.bg-fx {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #f8fafc 0%, #edf1f6 100%);
+}
+.bg-fx .blob { position: absolute; border-radius: 50%; will-change: transform; }
+.bg-fx .b1 {
+  width: 72vmax; height: 72vmax; left: -24vmax; top: -30vmax;
+  background: radial-gradient(closest-side, rgba(30, 156, 156, 0.34), rgba(30, 156, 156, 0.12) 50%, rgba(30, 156, 156, 0));
+  animation: fx-a 26s ease-in-out infinite alternate;
+}
+.bg-fx .b2 {
+  width: 64vmax; height: 64vmax; right: -26vmax; top: 6vh;
+  background: radial-gradient(closest-side, rgba(227, 162, 26, 0.30), rgba(227, 162, 26, 0.10) 50%, rgba(227, 162, 26, 0));
+  animation: fx-b 32s ease-in-out infinite alternate;
+}
+.bg-fx .b3 {
+  width: 68vmax; height: 68vmax; left: 6vw; bottom: -44vmax;
+  background: radial-gradient(closest-side, rgba(72, 118, 220, 0.22), rgba(72, 118, 220, 0.08) 50%, rgba(72, 118, 220, 0));
+  animation: fx-c 38s ease-in-out infinite alternate;
+}
+@keyframes fx-a { 50% { transform: translate3d(24vw, 18vh, 0) scale(1.15); } 100% { transform: translate3d(46vw, 6vh, 0) scale(0.92); } }
+@keyframes fx-b { 50% { transform: translate3d(-28vw, 24vh, 0) scale(0.9); } 100% { transform: translate3d(-10vw, 48vh, 0) scale(1.12); } }
+@keyframes fx-c { 50% { transform: translate3d(32vw, -20vh, 0) scale(1.1); } 100% { transform: translate3d(-8vw, -34vh, 0) scale(0.95); } }
+.bg-fx .dots {
+  position: absolute; inset: -26px;
+  background-image: radial-gradient(rgba(21, 23, 27, 0.16) 1px, transparent 1.6px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 20%, transparent 80%);
+  animation: fx-dots 14s linear infinite;
+}
+@keyframes fx-dots { to { transform: translate3d(26px, 26px, 0); } }
+.bg-fx svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bg-fx .ring { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bg-fx .ring.r1 { stroke: rgba(30, 156, 156, 0.34); }
+.bg-fx .ring.r2 { stroke: rgba(227, 162, 26, 0.36); }
+.bg-fx .ring.r3 { stroke: rgba(21, 23, 27, 0.12); stroke-dasharray: 4 8; }
+.bg-fx .cam1 { fill: #1e9c9c; }
+.bg-fx .cam2 { fill: #e3a21a; }
+.bg-fx .halo1 { fill: rgba(30, 156, 156, 0.18); }
+.bg-fx .halo2 { fill: rgba(227, 162, 26, 0.2); }
+
+/* The light sections let the background through, so it flows from section to section. */
+main > section:not(.numbers), footer { background: transparent; }
+section.tint, section:not(.tint):not(.numbers) {
+  --panel: rgba(255, 255, 255, 0.74);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 12px 32px rgba(16, 24, 40, 0.08);
+}
+main > section:not(.numbers) :is(.sum-card, .card, .chart-card, .compare-card, .orbit-card, .steps li, .table-wrap) {
+  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+}
+main > section:not(.numbers) :is(.sum-card, .card, .chart-card, .compare-card, .orbit-card, .steps li, .table-wrap):not(.fam-card):not(.unf-card) {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Section titles get a short teal-to-amber bar. */
+main h2::after { content: ""; display: block; width: 44px; height: 4px; margin: 14px auto 0; border-radius: 4px; background: linear-gradient(90deg, var(--fam), var(--unf)); }
+
+/* Abstract cards: a coloured top edge and label per card, and a small lift on hover. */
+.sum-card { position: relative; overflow: hidden; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.sum-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent); }
+.summary .sum-card:nth-child(1) { --accent: linear-gradient(90deg, #15171b, #6b7178); }
+.summary .sum-card:nth-child(2) { --accent: linear-gradient(90deg, var(--fam), var(--unf)); }
+.summary .sum-card:nth-child(3) { --accent: linear-gradient(90deg, var(--fam), #4876dc); }
+.summary .sum-card:nth-child(2) .sum-k { background: linear-gradient(90deg, var(--fam-ink), var(--unf-ink)); }
+.summary .sum-card:nth-child(3) .sum-k { background: linear-gradient(90deg, var(--fam-ink), #2f5fb8); }
+.sum-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(16, 24, 40, 0.06), 0 18px 40px rgba(16, 24, 40, 0.12); }
+
+@media (max-width: 600px) {
+  section.tint, section:not(.tint):not(.numbers) { --panel: rgba(255, 255, 255, 0.9); }
+  main > section:not(.numbers) :is(.sum-card, .card, .chart-card, .compare-card, .orbit-card, .steps li, .table-wrap) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-fx * { animation: none !important; }
+  .sum-card { transition: none; }
+}
+
+/* Logo above the title: a world of teal and amber points with a camera orbiting it. */
+.hero-logo { display: block; width: 120px; height: 120px; margin: -30px auto 8px; }
+@media (max-width: 600px) { .hero-logo { width: 92px; height: 92px; margin-top: -18px; } }

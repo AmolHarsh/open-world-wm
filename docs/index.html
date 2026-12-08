@@ -14,6 +14,19 @@
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="dots"></div>
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <g transform="rotate(-7 800 620)">
+      <ellipse class="ring r3" cx="800" cy="620" rx="900" ry="250"/>
+      <ellipse class="ring r1" cx="800" cy="620" rx="720" ry="190"/>
+      <ellipse class="ring r2" cx="800" cy="620" rx="540" ry="140"/>
+      <g><circle class="halo1" r="16"/><circle class="cam1" r="5.5"/><animateMotion dur="30s" repeatCount="indefinite" path="M80,620 a720,190 0 1,0 1440,0 a720,190 0 1,0 -1440,0"/></g>
+      <g><circle class="halo2" r="15"/><circle class="cam2" r="5"/><animateMotion dur="22s" repeatCount="indefinite" path="M1340,620 a540,140 0 1,1 -1080,0 a540,140 0 1,1 1080,0"/></g>
+    </g>
+  </svg>
+</div>
 
 <nav class="topnav" aria-label="Sections" data-topnav>
   <div class="topnav-in">
@@ -31,6 +44,7 @@
 <header class="hero" id="top">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wide hero-head">
+    <img class="hero-logo" src="static/images/logo.svg" alt="" width="120" height="120">
     <h1>Towards Open-World Video World Models<span class="sub">A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance</span></h1>
     <p class="authors">
       <span>Amol Harsh<sup>1</sup></span>
