@@ -4,7 +4,7 @@
 
 # Towards Open-World Video World Models:<br>A Benchmark for Scene and Object Consistency<br>and Training-Free 3D Guidance
 
-![arXiv](https://img.shields.io/badge/arXiv-coming_soon-b31b1b.svg?logo=arxiv&logoColor=white)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.45474-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.45474)
 [![Project Page](https://img.shields.io/badge/Project-Website-1e6cb6.svg)](https://amolharsh.github.io/open-world-wm/)
 [![Dataset](https://img.shields.io/badge/Dataset-HuggingFace-fcd734.svg?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/amolharsh/OpenWorldWM_Dataset)
 [![License](https://img.shields.io/badge/License-Apache--2.0-4caf50.svg)](LICENSE)
@@ -30,8 +30,8 @@ The release includes:
 
 ## 📢 News
 
+- **[Paper 📄]** The paper is on [arXiv](https://arxiv.org/abs/2612.45474).
 - **[Released 🎉]** Code, benchmark data and scores, with the [project page](https://amolharsh.github.io/open-world-wm/) and the [dataset on Hugging Face](https://huggingface.co/datasets/amolharsh/OpenWorldWM_Dataset).
-- **[Coming soon]** The paper on arXiv.
 
 ## 🌍 Overview
 
@@ -132,7 +132,7 @@ The familiar objects come from DL3DV, so the gap measures familiarity for a mode
 @article{harsh2026openworld,
   title   = {Towards Open-World Video World Models: A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance},
   author  = {Harsh, Amol and Lahoud, Jean and Anwer, Rao Muhammad and Cholakkal, Hisham and Balasubramanian, Vineeth N and Khan, Salman and Khan, Fahad Shahbaz},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.45474},
   year    = {2026}
 }
 ```
